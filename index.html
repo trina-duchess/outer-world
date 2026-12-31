@@ -68,11 +68,11 @@ input[type=checkbox]:checked{background:var(--go);border-color:var(--go)}input[t
 .empty{padding:26px 22px}.empty p{margin:8px 0 16px}
 .camh{margin:0 0 8px!important;font-weight:800}.camh:has(+.cams:empty),.cams:empty{display:none}
 .cams{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px;margin-bottom:12px}
-.cams a{flex:none;width:190px;scroll-snap-align:start;font-size:14px;font-weight:700;line-height:1.3;text-decoration:none}
-.cams img{display:block;width:100%;height:142px;object-fit:cover;border-radius:10px;background:var(--ink);margin-bottom:5px}
+.cams a{flex:none;width:132px;scroll-snap-align:start;font-size:13px;font-weight:700;line-height:1.3;text-decoration:none}
+.cams img{display:block;width:100%;height:92px;object-fit:cover;border-radius:10px;background:var(--ink);margin-bottom:5px}
 .cams.text a{width:auto;max-width:200px;padding:11px 14px;border-radius:12px;background:var(--ink);color:#fff!important}
-#trip{background:var(--go);color:var(--ink);padding:14px 18px;max-height:46%;overflow-y:auto}
-#trip h2{font-size:18px}#trip .tot{font:400 34px/1.1 "Paytone One",sans-serif;margin:2px 0 4px}#trip .sub{margin:0 0 4px;font-weight:700;font-size:15px}
+#trip{flex:none;background:var(--go);color:var(--ink);padding:10px 18px;max-height:46%;overflow-y:auto}.sum{display:flex;flex-wrap:wrap;gap:8px}.sum h2{flex:1 0 100%}#trip .sum .btn{min-height:44px;padding:0 14px;font-size:15px;display:inline-flex;align-items:center}#tbody{padding-top:10px}
+#trip h2{font:700 15px/1.3 "Nunito Sans",sans-serif}#trip h2 b{font:400 22px/1.1 "Paytone One",sans-serif}#trip .cams a{color:var(--ink)}#trip .sub{margin:0 0 4px;font-weight:700;font-size:15px}
 #trip .btn{background:var(--ink);color:#fff}#trip ol{list-style:none;margin:8px 0;padding:0}#trip li{display:flex;gap:8px;align-items:center;font-size:15px;line-height:1.3}#trip li span{flex:1}
 #trip li button{width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:22px;font-weight:800}
 .opts{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;font-size:14px;font-weight:700}.opts label{display:flex;align-items:center;gap:6px}.opts input,.opts select{width:auto;height:44px;border-radius:10px;padding:0 10px}
@@ -93,6 +93,7 @@ body.main aside{display:none}body.main main{display:block;height:auto;min-height
 .box.add{background:none;border:3px dashed #7ea79f;box-shadow:none;align-items:center;justify-content:center;text-align:center;text-shadow:none}.box.add i{font:400 52px/1 "Paytone One",sans-serif;color:var(--go);font-style:normal}
 .dot{position:absolute;width:16px;height:16px;margin:-8px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px #0008}
 .th{padding:12px 18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid #ffffff2b}.th h2{flex:1 1 150px;font-size:24px}
+ @media(min-width:861px){#browse{overflow-y:auto}#browse>*{flex:none}#scroll{overflow:visible;flex:none}#trip{max-height:none;overflow:visible;position:sticky;top:0;z-index:3;box-shadow:0 4px 10px #0006}#trip:has(#tbody:not([hidden])){position:static}#list li{scroll-margin:110px 0 10px}}
 .also{padding:10px 18px;border-bottom:1px solid #ffffff2b}.also p{margin:0 0 6px;font-weight:800;font-size:14px}
 </style>
 <section id="boxes" aria-label="Themes"></section>
@@ -164,6 +165,7 @@ const ghdb={doc:p=>{const id=p.split('/')[1];return{set:d=>ghChange(l=>[...l.fil
 const why=e=>e?.status===401?'Your GitHub key has expired or was removed. Use Edit themes at the bottom of the page to add a new one.':e?.status===403||e?.status===404?'Your GitHub key can’t save here. It needs the outer-world repo with Contents set to Read and write.':'';
 
 // ---- state
+let tripOpen=false;
 let st={from:'McMinnville, OR',sort:'time',max:0,also:[],sel:null,trip:[],dep:'08:30',stay:60};
 try{Object.assign(st,JSON.parse(localStorage.getItem('outer')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('outer',JSON.stringify(st))}catch(e){}};
@@ -251,7 +253,7 @@ function draw(fit){
  if(T.length&&origin){let p=origin,[h,m]=st.dep.split(':').map(Number),t=h*60+m,drive=0,mi=0;
   const rows=T.map(s=>{const l=leg(p,s);p=s;if(!l)return'';lines.push(l.line);drive+=l.min;mi+=l.mi;t+=l.min;const a=t;t+=+st.stay;return`<li><span><b>${clock(Math.round(a/5)*5)} ${esc(s.name)}</b><br>${hm(l.min)} drive</span><button data-trip="${esc(s.key)}" aria-label="Remove ${esc(s.name)}">×</button></li>`}).join('');
   const back=leg(p,origin),n=T.length;
-  $('trip').innerHTML=`<h2>Total drive, ${n} ${n>1?'spots':'spot'}</h2><p class="tot">${hm(drive)}</p><p class="sub">${Math.round(mi)} miles from ${esc(origin.town)}${n>1?' to the last stop':''}.${back?` Round trip ${hm(drive+back.min)}, ${Math.round(mi+back.mi)} miles.`:''}</p><ol>${rows}</ol><div class="opts"><label>Leave<input type="time" id="dep" value="${esc(st.dep)}"></label><label>Each stop<select id="stay">${[20,30,45,60,90,120].map(v=>`<option value="${v}" ${v==st.stay?'selected':''}>${v} min</option>`).join('')}</select></label></div>${back?`<p class="sub">Home around ${clock(Math.round((t+back.min)/5)*5)}</p>`:''}${camStrip(lines)}<div class="row"><a class="btn" href="${esc(gm(T))}" target="_blank" rel="noopener">Map all my spots</a><button class="btn" id="clear">Clear</button></div>`;
+  $('trip').innerHTML=`<div class="sum"><h2><b>${hm(drive)}</b> total drive, ${n} ${n>1?'spots':'spot'}</h2><button class="btn" id="tmore" aria-expanded="${tripOpen}" aria-controls="tbody">${tripOpen?'Hide details':'Details'}</button><a class="btn" href="${esc(gm(T))}" target="_blank" rel="noopener">Map all my spots</a><button class="btn" id="clear">Clear</button></div><div id="tbody" ${tripOpen?'':'hidden'}><p class="sub">${Math.round(mi)} miles from ${esc(origin.town)}${n>1?' to the last stop':''}.${back?` Round trip ${hm(drive+back.min)}, ${Math.round(mi+back.mi)} miles.`:''}</p><ol>${rows}</ol><div class="opts"><label>Leave<input type="time" id="dep" value="${esc(st.dep)}"></label><label>Each stop<select id="stay">${[20,30,45,60,90,120].map(v=>`<option value="${v}" ${v==st.stay?'selected':''}>${v} min</option>`).join('')}</select></label></div>${back?`<p class="sub">Home around ${clock(Math.round((t+back.min)/5)*5)}</p>`:''}${tripOpen?camStrip(lines):''}</div>`;
   $('bar').textContent=`${n} ${n>1?'spots':'spot'}: ${hm(drive)} total drive`}
  $('trip').hidden=$('bar').hidden=!(T.length&&origin);
  const s=by[st.sel];if(s?.r&&!T.length)lines.push(s.r.line);
@@ -266,7 +268,7 @@ function order(){const ids=st.trip.filter(k=>by[k]);if(!origin||!D||ids.length<2
  if(ids.length<=6){const go=(o,l)=>l.length?l.forEach(i=>go([...o,i],l.filter(j=>j!==i))):t(o);go([],ids)}
  else{let left=[...ids],o=[],p=null;while(left.length){left.sort((x,y)=>min(p?by[p]:origin,by[x],(p||'')+'>'+x)-min(p?by[p]:origin,by[y],(p||'')+'>'+y));p=left.shift();o.push(p)}t(o);for(let g=true;g;){g=false;for(let i=0;i<o.length-1;i++)for(let j=i+1;j<o.length;j++){const c=b[1];if(t([...c.slice(0,i),...c.slice(i,j+1).reverse(),...c.slice(j+1)]))g=true}}}
  st.trip=b[1]}
-function toggle(k){st.trip=st.trip.includes(k)?st.trip.filter(x=>x!==k):[...st.trip,k];order();save();const y=()=>li(k)?.getBoundingClientRect().top,a=y();draw(true);document.querySelector(`[data-ck="${CSS.escape(k)}"]`)?.focus({preventScroll:true});const b=y();if(innerWidth<=860&&a!=null&&b!=null)scrollBy({top:b-a,behavior:'instant'})}
+function toggle(k){st.trip=st.trip.includes(k)?st.trip.filter(x=>x!==k):[...st.trip,k];order();save();const y=()=>li(k)?.getBoundingClientRect().top,a=y();draw(true);document.querySelector(`[data-ck="${CSS.escape(k)}"]`)?.focus({preventScroll:true});const b=y();if(a!=null&&b!=null)(innerWidth<=860?window:$('browse')).scrollBy({top:b-a,behavior:'instant'})}
 
 // ---- theme editor
 const form=()=>({name:$('tname').value,urls:$('turls').value,hint:$('thint').value,paste:$('tpaste').value});
@@ -367,7 +369,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.go){st.sel=d.spot||null;save();go(d.go)}else if(b.id==='home')go();else if(b.id==='edthis'){const t=theme(view);t&&editTheme(t)}else if(d.new)newTheme();
  else if(d.col){ed.color=+d.col;edDraw()}else if(d.place)place(+d.place);
  else if(d.copy){const s=by[d.copy];navigator.clipboard.writeText(s.address||s.name+', '+s.town).then(()=>b.textContent='Copied',()=>b.textContent='Couldn’t copy')}
- else if(b.id==='clear'){st.trip=[];save();draw()}else if(b.id==='bar')$('trip').scrollIntoView({block:'start'});
+ else if(b.id==='clear'){st.trip=[];save();draw()}else if(b.id==='tmore'){tripOpen=!tripOpen;draw(true);$('tmore').focus({preventScroll:true});if(tripOpen)$('trip').scrollIntoView({block:'start'})}else if(b.id==='bar'){tripOpen=true;draw(true);$('trip').scrollIntoView({block:'start'})}
  else if(b.id==='back')closeEd();else if(b.id==='build')build();else if(b.id==='stop')ctl?.abort();else if(b.id==='save')saveTheme();else if(b.id==='del')delTheme();else if(b.id==='unplace')place(null);
  else if(b.id==='addone'){if(GHO){addOne();return}const n=$('aname').value.trim();if(!n){$('aname').focus();return}if(merge([{name:n,address:$('aaddr').value}])){$('aname').value=$('aaddr').value='';say('Added. Move its pin to the exact spot if you can.');edDraw();fitEd()}else say('That place is already on the list.',true)}});
 $('list').addEventListener('change',e=>{if(e.target.dataset.ck)toggle(e.target.dataset.ck)});
