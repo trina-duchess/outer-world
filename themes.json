@@ -983,7 +983,8 @@
     "name": "Chitwood Bridge",
     "note": "Built in 1926, 96 feet long, over the Yaquina River.",
     "q": "44.6542,-123.8177",
-    "town": "near Chitwood"
+    "town": "near Chitwood",
+    "seen": true
    },
    {
     "address": "",
