@@ -1045,7 +1045,8 @@
     "name": "Ritner Creek Covered Bridge",
     "note": "Built in 1927, 73 feet long, over Ritner Creek. The last covered bridge on an Oregon state highway, retired in 1976.",
     "q": "44.7282,-123.4418",
-    "town": "near Pedee"
+    "town": "near Pedee",
+    "seen": true
    },
    {
     "address": "",
