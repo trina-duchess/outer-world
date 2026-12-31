@@ -1216,7 +1216,8 @@
     "name": "Silverton Creek Covered Pedestrian Bridge",
     "note": "A footbridge in downtown Silverton.",
     "q": "45.0045,-122.7831",
-    "town": "near Silverton"
+    "town": "near Silverton",
+    "seen": true
    }
   ],
   "tip": ""
