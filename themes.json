@@ -993,7 +993,8 @@
     "name": "Drift Creek Covered Bridge",
     "note": "Built in 1914, 66 feet long, over Bear Creek. By tradition the oldest covered bridge in Oregon, moved and rebuilt at this site.",
     "q": "44.9931,-123.8864",
-    "town": "near Rose Lodge"
+    "town": "near Rose Lodge",
+    "seen": true
    },
    {
     "address": "",
