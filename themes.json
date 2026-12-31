@@ -893,7 +893,8 @@
     "name": "Gilkey Covered Bridge",
     "note": "Built in 1939, 120 feet long, over Thomas Creek.",
     "q": "44.6879,-122.9035",
-    "town": "near Crabtree"
+    "town": "near Crabtree",
+    "seen": true
    },
    {
     "address": "",
