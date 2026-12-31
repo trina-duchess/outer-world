@@ -1,0 +1,1221 @@
+[
+ {
+  "art": "whale",
+  "color": 0,
+  "id": "whales",
+  "link": "https://trina-duchess.github.io/whales/",
+  "name": "Whale Watching",
+  "order": 1,
+  "sources": [
+   "https://stateparks.oregon.gov/index.cfm?do=things-to-do.whale-watching",
+   "https://orwhalewatch.org/"
+  ],
+  "spots": [
+   {
+    "acc": [
+     46.165,
+     -123.92,
+     5,
+     11
+    ],
+    "address": "Peter Iredale Rd, Hammond, OR 97121",
+    "id": "stevens",
+    "lat": 46.1783,
+    "lng": -123.9775,
+    "name": "Fort Stevens, Peter Iredale wreck",
+    "note": "Watch from the beach beside the bones of a 1906 shipwreck. You’re at sea level here, so a clear, calm day helps.",
+    "q": "Wreck of the Peter Iredale, Oregon",
+    "town": "near Astoria"
+   },
+   {
+    "address": "Ecola State Park Rd, Cannon Beach, OR 97110",
+    "id": "ecola",
+    "lat": 45.9193,
+    "lng": -123.972,
+    "name": "Ecola State Park",
+    "note": "High headland views over Cannon Beach. The park posted a November notice that the flush restrooms were closed, with portables in the lot.",
+    "town": "Cannon Beach"
+   },
+   {
+    "address": "US-101, Oswald West State Park, Arch Cape, OR 97102",
+    "id": "neah",
+    "lat": 45.7445,
+    "lng": -123.9608,
+    "name": "Neahkahnie Mountain Overlook",
+    "note": "Highway 101 pullouts cut into the side of the mountain. You can watch from right beside your car.",
+    "q": "Neahkahnie Viewpoint, Oregon",
+    "town": "Manzanita"
+   },
+   {
+    "acc": [
+     45.456,
+     -123.844,
+     10,
+     22
+    ],
+    "address": "3500 Cape Meares Loop, Tillamook, OR 97141",
+    "id": "meares",
+    "lat": 45.4868,
+    "lng": -123.974,
+    "name": "Cape Meares Lighthouse",
+    "note": "A short walk to a stubby lighthouse and clifftop viewpoints.",
+    "q": "Cape Meares Lighthouse, Oregon",
+    "town": "Oceanside"
+   },
+   {
+    "address": "Cape Kiwanda Dr, Pacific City, OR 97135",
+    "id": "kiwanda",
+    "lat": 45.2165,
+    "lng": -123.968,
+    "name": "Cape Kiwanda",
+    "note": "A sandstone cape beside a wide beach, with the haystack rock offshore.",
+    "town": "Pacific City"
+   },
+   {
+    "address": "US-101, Depoe Bay, OR 97341",
+    "id": "boiler",
+    "lat": 44.8305,
+    "lng": -124.064,
+    "name": "Boiler Bay",
+    "note": "An open, grassy bluff just off Highway 101 with a wide sweep of ocean and big surf below.",
+    "q": "Boiler Bay State Scenic Viewpoint, Oregon",
+    "town": "Depoe Bay"
+   },
+   {
+    "address": "119 US-101, Depoe Bay, OR 97341",
+    "id": "depoe",
+    "lat": 44.8103,
+    "lng": -124.0625,
+    "name": "Whale Watching Center",
+    "note": "The indoor choice: exhibits, ocean windows, binoculars to borrow and staff who know whales. Usually open 10 am to 4 pm, Wednesday to Sunday. Phone 541-765-3304.",
+    "q": "119 S Hwy 101, Depoe Bay, Oregon",
+    "town": "Depoe Bay"
+   },
+   {
+    "address": "3600 Otter Crest Loop, Depoe Bay, OR 97341",
+    "id": "rocky",
+    "lat": 44.7835,
+    "lng": -124.0705,
+    "name": "Rocky Creek",
+    "note": "A forested bluff right over the water, usually quieter than the stops in town.",
+    "q": "Rocky Creek State Scenic Viewpoint, Oregon",
+    "town": "Depoe Bay"
+   },
+   {
+    "address": "4905 Otter Crest Loop, Depoe Bay, OR 97341",
+    "id": "otter",
+    "lat": 44.76,
+    "lng": -124.0671,
+    "name": "Otter Crest, Cape Foulweather",
+    "note": "About 500 feet up, with one of the longest views on the central coast and a historic lookout gift shop.",
+    "q": "Otter Crest State Scenic Viewpoint, Oregon",
+    "town": "Depoe Bay"
+   },
+   {
+    "address": "750 NW Lighthouse Dr, Newport, OR 97365",
+    "id": "yaquina",
+    "lat": 44.6765,
+    "lng": -124.0775,
+    "name": "Yaquina Head",
+    "note": "A headland reaching a mile out to sea, with Oregon’s tallest lighthouse. There’s an entrance fee, and state park permits don’t cover it.",
+    "q": "Yaquina Head Outstanding Natural Area, Oregon",
+    "town": "Newport"
+   },
+   {
+    "address": "840 W Olive St, Newport, OR 97365",
+    "id": "davis",
+    "lat": 44.6335,
+    "lng": -124.0615,
+    "name": "Don Davis Park",
+    "note": "A small city park above Nye Beach, handy for coffee before or after.",
+    "q": "Don Davis City Park, Oregon",
+    "town": "Newport"
+   },
+   {
+    "address": "429 Ocean View Dr, Yachats, OR 97498",
+    "id": "yachats",
+    "lat": 44.3108,
+    "lng": -124.107,
+    "name": "Yachats State Recreation Area",
+    "note": "In the middle of town at the river mouth, with waves breaking on black rock close by.",
+    "town": "Yachats"
+   },
+   {
+    "address": "Near 2400 US-101, Yachats, OR 97498",
+    "id": "perpetua",
+    "lat": 44.287,
+    "lng": -124.11,
+    "name": "Cape Perpetua Turnout",
+    "note": "A Highway 101 turnout under the headland. Easy to pair with Yachats or Heceta Head.",
+    "q": "44.2870,-124.1100",
+    "town": "Yachats"
+   },
+   {
+    "address": "725 Summer St, Florence, OR 97439",
+    "id": "heceta",
+    "lat": 44.1374,
+    "lng": -124.126,
+    "name": "Heceta Head Lighthouse",
+    "note": "A walk up to the lighthouse from the cove, with the ocean opening out at the top.",
+    "q": "Heceta Head Lighthouse, Oregon",
+    "town": "north of Florence"
+   },
+   {
+    "address": "91560 US-101, Florence, OR 97439",
+    "id": "sealion",
+    "lat": 44.1205,
+    "lng": -124.126,
+    "name": "Sea Lion Caves turnout",
+    "note": "Cliffside highway turnout looking back at Heceta Head. You may see sea lions as well.",
+    "q": "Sea Lion Caves, Oregon",
+    "town": "north of Florence"
+   },
+   {
+    "address": "1020 Lighthouse Rd, Winchester Bay, OR 97467",
+    "id": "umpqua",
+    "lat": 43.6623,
+    "lng": -124.196,
+    "name": "Umpqua River Lighthouse",
+    "note": "A hillside view over the river mouth and dunes.",
+    "q": "Umpqua River Lighthouse, Oregon",
+    "town": "Reedsport"
+   },
+   {
+    "acc": [
+     43.366,
+     -124.218,
+     12.5,
+     26
+    ],
+    "address": "89526 Cape Arago Hwy, Coos Bay, OR 97420",
+    "id": "shore",
+    "lat": 43.3223,
+    "lng": -124.382,
+    "name": "Shore Acres",
+    "note": "Sandstone cliffs, a sheltered observation building and famous storm waves.",
+    "q": "Shore Acres State Park, Oregon",
+    "town": "Coos Bay"
+   },
+   {
+    "address": "Beach Loop Rd, Bandon, OR 97411",
+    "id": "face",
+    "lat": 43.1056,
+    "lng": -124.432,
+    "name": "Face Rock",
+    "note": "A bluff above Bandon’s sea stacks. The view starts at the parking lot.",
+    "q": "Face Rock State Scenic Viewpoint, Oregon",
+    "town": "Bandon"
+   },
+   {
+    "address": "Near 18550 US-101, Brookings, OR 97415",
+    "id": "ferrelo",
+    "lat": 42.1068,
+    "lng": -124.3463,
+    "name": "Cape Ferrelo",
+    "note": "Open grassy headland on the Boardman coast. The view is good from the lot, better down the trail.",
+    "q": "Cape Ferrelo Viewpoint, Oregon",
+    "town": "north of Brookings"
+   },
+   {
+    "address": "96577 W Harris Heights Rd, Brookings, OR 97415",
+    "id": "harris",
+    "lat": 42.0657,
+    "lng": -124.306,
+    "name": "Harris Beach",
+    "note": "Sea stacks offshore and Brookings next door.",
+    "q": "Harris Beach State Park, Oregon",
+    "town": "Brookings"
+   }
+  ],
+  "tip": "Gray whales pass heading south from mid-December to mid-January, and north from late March into June. Look for a puff of white mist on the horizon."
+ },
+ {
+  "art": "falls",
+  "color": 1,
+  "hint": "Only falls with a designated trail or viewpoint, no off-trail hiking",
+  "id": "waterfalls",
+  "name": "Waterfalls",
+  "order": 2,
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_waterfalls_in_Oregon"
+  ],
+  "spots": [
+   {
+    "address": "",
+    "id": "latourell",
+    "lat": 45.5369,
+    "lng": -122.2181,
+    "name": "Latourell Falls",
+    "note": "A loop trail of about 2.4 miles links the tall lower falls with Upper Latourell Falls. The first viewpoint is a short walk from the lot.",
+    "q": "Latourell Falls trailhead, Corbett, Oregon",
+    "source": "https://www.pinesnvines.com/adventures/waterfall-hikes-portland",
+    "town": "near Corbett"
+   },
+   {
+    "address": "",
+    "id": "bridal-veil",
+    "lat": 45.5544,
+    "lng": -122.1803,
+    "name": "Bridal Veil Falls",
+    "note": "About 0.6 miles out and back to the two-tiered falls, steep and unpaved in places. A separate paved half-mile path goes to Gorge viewpoints.",
+    "q": "Bridal Veil Falls trailhead, Bridal Veil, Oregon",
+    "source": "https://www.pinesnvines.com/adventures/waterfall-hikes-portland",
+    "town": "Bridal Veil"
+   },
+   {
+    "address": "",
+    "id": "wahkeena",
+    "lat": 45.5736,
+    "lng": -122.1269,
+    "name": "Wahkeena and Fairy Falls",
+    "note": "A short walk to the bridge below Wahkeena Falls. Fairy Falls is 1.1 miles up the same trail.",
+    "q": "Wahkeena Falls, Oregon",
+    "source": "https://dnr.wa.gov/sites/default/files/2025-04/ger_misc_waterfall_loop.pdf",
+    "town": "near Multnomah Falls"
+   },
+   {
+    "address": "",
+    "id": "multnomah",
+    "lat": 45.5758,
+    "lng": -122.1156,
+    "name": "Multnomah Falls",
+    "note": "Easy walk to the famous bridge. The steep paved trail to the top makes it about 2.4 miles round trip.",
+    "q": "Multnomah Falls, Oregon",
+    "source": "https://www.thewaterfallguides.com/states/oregon/",
+    "town": "near Corbett"
+   },
+   {
+    "address": "",
+    "id": "horsetail",
+    "lat": 45.5894,
+    "lng": -122.0686,
+    "name": "Horsetail and Ponytail Falls",
+    "note": "Horsetail is right beside the road. The trail climbs from there to Ponytail Falls, where you can walk behind the water.",
+    "q": "Horsetail Falls, Oregon",
+    "source": "https://www.portlandtourism.org/waterfalls-near-portland-oregon/",
+    "town": "east of Multnomah Falls"
+   },
+   {
+    "address": "",
+    "id": "elowah",
+    "lat": 45.6117,
+    "lng": -121.9944,
+    "name": "Elowah Falls",
+    "note": "A forest trail to a tall, narrow plunge. Highway trail construction ran nearby through 2026, so check access before you go. Best in spring.",
+    "q": "Elowah Falls trailhead, Warrendale, Oregon",
+    "source": "https://oregontails.org/hikes/best-oregon-waterfall-hikes/",
+    "town": "near Warrendale"
+   },
+   {
+    "address": "",
+    "id": "wahclella",
+    "lat": 45.6181,
+    "lng": -121.9514,
+    "name": "Wahclella Falls",
+    "note": "A 2.4 mile round trip along Tanner Creek into a mossy bowl. Parking is $5 or a Northwest Forest Pass. Good spring through fall, strongest in spring.",
+    "q": "Wahclella Falls trailhead, Bonneville, Oregon",
+    "source": "https://oregontails.org/hikes/columbia-river-gorge/wahclella-falls-trail/",
+    "town": "near Bonneville"
+   },
+   {
+    "address": "",
+    "id": "starvation",
+    "lat": 45.687,
+    "lng": -121.6884,
+    "name": "Starvation Creek and Hole-in-the-Wall Falls",
+    "note": "A wide paved trail with little climbing as far as Hole-in-the-Wall Falls. Several falls on one walk.",
+    "q": "Starvation Creek State Park, Oregon",
+    "source": "https://www.pinesnvines.com/adventures/columbia-gorge-waterfalls-ranked",
+    "town": "west of Hood River"
+   },
+   {
+    "address": "",
+    "id": "little-zigzag",
+    "lat": 45.3125,
+    "lng": -121.7994,
+    "name": "Little Zigzag Falls",
+    "note": "About 0.6 miles round trip and nearly flat, good for all ages. Usually clear of snow from about June into October, and cool on a hot day.",
+    "q": "Little Zigzag Falls trailhead, Government Camp, Oregon",
+    "source": "https://www.komoot.com/guide/1896737/cascades-a-mt-hood-national-forest",
+    "town": "near Government Camp"
+   },
+   {
+    "address": "",
+    "id": "umbrella",
+    "lat": 45.3294,
+    "lng": -121.6603,
+    "name": "Umbrella Falls",
+    "note": "An easy trail of about 2 miles through forest. High on Mount Hood, so plan on about July through early October.",
+    "q": "Umbrella Falls trailhead, Mount Hood Meadows, Oregon",
+    "source": "https://www.komoot.com/guide/3428783/waterfall-hikes-in-mount-hood-wilderness",
+    "town": "near Mount Hood Meadows"
+   },
+   {
+    "address": "",
+    "id": "tamanawas",
+    "lat": 45.4014,
+    "lng": -121.5892,
+    "name": "Tamanawas Falls",
+    "note": "About 3.6 miles round trip along Cold Spring Creek to a broad 100-foot curtain. A landslide closed the usual trail for winter 2026–27, so confirm it has reopened. Some rough, rocky footing near the falls. Best about June through October.",
+    "q": "Tamanawas Falls Trailhead, Oregon",
+    "source": "https://www.thewaterfallguides.com/waterfalls/tamanawas-falls-oregon/",
+    "town": "near Parkdale"
+   },
+   {
+    "address": "",
+    "id": "silver-falls",
+    "lat": 44.8789,
+    "lng": -122.6589,
+    "name": "Silver Falls State Park, Trail of Ten Falls",
+    "note": "Walk behind South Falls, or do the full 7.2 mile loop past ten waterfalls. Fullest in spring, quieter on weekdays. No pets on the canyon trail. Check the park page for trail repairs.",
+    "q": "Silver Falls State Park South Falls, Sublimity, Oregon",
+    "source": "https://romantrail.com/blogs/blog/trail-trail-of-ten-falls-silver-falls-women",
+    "town": "near Sublimity"
+   },
+   {
+    "address": "",
+    "id": "shellburg",
+    "lat": 44.8125,
+    "lng": -122.6086,
+    "name": "Shellburg Falls",
+    "note": "The upper trail is about 1.5 miles round trip and the lower one about 4. The trailhead is reached by about 6 miles of mostly gravel road. Best in spring.",
+    "q": "Shellburg Falls trailhead, Mehama, Oregon",
+    "source": "https://www.centraloregondaily.com/news/regional/shellburg-falls-recreation-area-reopens/article_29d4178a-1492-11ef-b8a0-ffef20661639.html",
+    "town": "near Mehama"
+   },
+   {
+    "address": "",
+    "check": true,
+    "id": "mcdowell",
+    "lat": 44.464,
+    "lng": -122.681,
+    "name": "McDowell Creek Falls",
+    "note": "A small county park with about 1.7 miles of easy trails past three waterfalls, including Royal Terrace Falls.",
+    "q": "McDowell Creek Falls County Park, Lebanon, Oregon",
+    "source": "https://oregontails.org/hikes/best-oregon-waterfall-hikes/",
+    "town": "near Lebanon"
+   },
+   {
+    "address": "",
+    "id": "lower-soda",
+    "lat": 44.4078,
+    "lng": -122.4753,
+    "name": "Lower Soda Creek Falls",
+    "note": "About 1.4 miles round trip, moderately steep, in Cascadia County Park. Best in May, when the falls are full.",
+    "q": "Cascadia County Park, Oregon",
+    "source": "https://www.alltrails.com/trail/us/oregon/lower-soda-creek-falls-trail",
+    "town": "Cascadia"
+   },
+   {
+    "address": "",
+    "id": "alsea",
+    "lat": 44.3283,
+    "lng": -123.4997,
+    "name": "Alsea and Green Peak Falls",
+    "note": "Two waterfalls on one trail of about 3 miles, in the Alsea Falls Recreation Area.",
+    "q": "Alsea Falls Recreation Site, Oregon",
+    "source": "https://visittheoregoncoast.com/travel-guides/guided-tours/exploring-oregons-coastal-waterfalls/",
+    "town": "near Alsea"
+   },
+   {
+    "address": "",
+    "id": "munson",
+    "lat": 45.3617,
+    "lng": -123.7608,
+    "name": "Munson Creek Falls",
+    "note": "An easy half-mile walk through old forest to a view of the tallest falls in the Coast Range, 319 feet.",
+    "q": "Munson Creek Falls State Natural Site, Oregon",
+    "source": "https://en.wikipedia.org/wiki/Munson_Creek_Falls_State_Natural_Site",
+    "town": "south of Tillamook"
+   },
+   {
+    "address": "",
+    "check": true,
+    "id": "drift-creek",
+    "lat": 44.9355,
+    "lng": -123.8555,
+    "name": "Drift Creek Falls",
+    "note": "About 3 miles round trip to a 240-foot suspension bridge high above the canyon, facing the falls.",
+    "q": "Drift Creek Falls trailhead, Lincoln City, Oregon",
+    "source": "https://thatoregonlife.com/2026/09/best-fall-waterfall-hikes-oregon/",
+    "town": "near Lincoln City"
+   },
+   {
+    "address": "",
+    "id": "sweet-creek",
+    "lat": 43.9464,
+    "lng": -123.9031,
+    "name": "Sweet Creek Falls",
+    "note": "An easy creekside path past a string of small cascades. The current route was about 0.8 miles as of fall 2026.",
+    "q": "Sweet Creek Falls trailhead, Mapleton, Oregon",
+    "source": "https://thatoregonlife.com/2026/09/best-fall-waterfall-hikes-oregon/",
+    "town": "near Mapleton"
+   },
+   {
+    "address": "",
+    "id": "kentucky",
+    "lat": 43.9281,
+    "lng": -123.8025,
+    "name": "Kentucky Falls",
+    "note": "The upper falls are about a mile in. Another mile ends at a viewing platform below Lower Kentucky Falls. It’s uphill coming back, on a remote road.",
+    "q": "Kentucky Falls trailhead, Mapleton, Oregon",
+    "source": "https://www.oregonlive.com/travel/2022/03/where-to-find-the-spectacular-waterfalls-of-oregons-southern-coast-range.html",
+    "town": "near Mapleton"
+   },
+   {
+    "address": "",
+    "id": "golden-silver",
+    "lat": 43.485,
+    "lng": -123.9278,
+    "name": "Golden and Silver Falls",
+    "note": "Two of the tallest falls in the Coast Range, about 2 miles of trail in total. A long, slow drive in from Coos Bay.",
+    "q": "Golden and Silver Falls State Natural Area, Oregon",
+    "source": "https://travelsouthernoregoncoast.com/travel-guides/waterfall-hikes-on-the-southern-oregon-coast/",
+    "town": "near Allegany"
+   },
+   {
+    "address": "",
+    "id": "susan-creek",
+    "lat": 43.3317,
+    "lng": -122.8928,
+    "name": "Susan Creek Falls",
+    "note": "An easy, fairly flat 0.8 mile path from Highway 138, built to be accessible. The area burned in 2020.",
+    "q": "Susan Creek Falls trailhead, Idleyld Park, Oregon",
+    "source": "https://roseburgchamber.com/wp-content/uploads/2020/06/Thundering-Waters-Waterfall-Brochure-UNF.pdf",
+    "town": "near Idleyld Park"
+   },
+   {
+    "address": "",
+    "id": "fall-creek",
+    "lat": 43.3189,
+    "lng": -122.8397,
+    "name": "Fall Creek Falls",
+    "note": "About 1.1 miles round trip through a narrow slot in the rock to a double falls. The area burned in 2020.",
+    "q": "Fall Creek Falls trailhead, Idleyld Park, Oregon",
+    "source": "https://alifeofadventures.com/blog/9-places-to-visit-in-umpqua-national-forest/",
+    "town": "near Idleyld Park"
+   },
+   {
+    "address": "",
+    "id": "toketee",
+    "lat": 43.2631,
+    "lng": -122.4314,
+    "name": "Toketee Falls",
+    "note": "A 0.4 mile trail with about 200 steps to a deck over a two-tier falls framed in columns of rock.",
+    "q": "Toketee Falls trailhead, Clearwater, Oregon",
+    "source": "https://roseburgchamber.com/wp-content/uploads/2020/06/Thundering-Waters-Waterfall-Brochure-UNF.pdf",
+    "town": "near Clearwater"
+   },
+   {
+    "address": "",
+    "id": "watson",
+    "lat": 43.2414,
+    "lng": -122.39,
+    "name": "Watson Falls",
+    "note": "A short, steep trail of about 0.4 miles to one of Oregon’s tallest falls, 272 feet. Usually best from about May through October.",
+    "q": "Watson Falls trailhead, Clearwater, Oregon",
+    "source": "https://storymaps.arcgis.com/stories/7a8c3ab38d7844eeba28a56d992300c2",
+    "town": "near Clearwater"
+   },
+   {
+    "address": "",
+    "id": "whitehorse",
+    "lat": 43.2475,
+    "lng": -122.3047,
+    "name": "Whitehorse Falls",
+    "note": "A very short walk and a good picnic stop. Usually clear of snow from about May through October.",
+    "q": "Whitehorse Falls trailhead, Clearwater, Oregon",
+    "source": "https://rvshare.com/national-forests/oregon/umpqua-national-forest",
+    "town": "near Clearwater"
+   },
+   {
+    "address": "",
+    "id": "lemolo",
+    "lat": 43.3456,
+    "lng": -122.2197,
+    "name": "Lemolo Falls",
+    "note": "A harder one: about 1.7 miles down into the canyon, with a steep climb back. Plan on about June through October.",
+    "q": "Lemolo Falls trailhead, Lemolo Lake, Oregon",
+    "source": "https://www.gatheringlight.com/travel/umpqua/lemolo-falls.htm",
+    "town": "near Lemolo Lake"
+   },
+   {
+    "address": "",
+    "id": "spirit",
+    "lat": 43.7308,
+    "lng": -122.6417,
+    "name": "Spirit Falls",
+    "note": "About 0.6 miles round trip to a 60-foot veil in a mossy bowl. Best in spring, and pairs well with Moon Falls.",
+    "q": "Spirit Falls trailhead, Cottage Grove, Oregon",
+    "source": "https://www.willamettevalley.org/guide-to-waterfalls",
+    "town": "near Cottage Grove"
+   },
+   {
+    "address": "",
+    "id": "moon",
+    "lat": 43.7358,
+    "lng": -122.6111,
+    "name": "Moon Falls",
+    "note": "About a half-mile walk through old forest to a wide 100-foot veil. Go in spring, since it thins out by late summer.",
+    "q": "Moon Falls trailhead, Cottage Grove, Oregon",
+    "source": "https://oregontails.org/hikes/best-oregon-waterfall-hikes/",
+    "town": "near Cottage Grove"
+   },
+   {
+    "address": "",
+    "id": "sahalie",
+    "lat": 44.3489,
+    "lng": -121.9969,
+    "name": "Sahalie and Koosah Falls",
+    "note": "A loop of about 2.6 miles joins two powerful falls, or see each from a short path. Spring-fed, so they stay strong even in late summer.",
+    "q": "Sahalie Falls, Linn County, Oregon",
+    "source": "https://www.explorersue.com/oregon-waterfalls/",
+    "town": "McKenzie River, Highway 126"
+   },
+   {
+    "address": "",
+    "id": "proxy",
+    "lat": 44.1617,
+    "lng": -121.9278,
+    "name": "Proxy Falls",
+    "note": "An easy 1.5 mile loop over lava to a 226-foot veil. Highway 242 usually opens in June and closes for snow around November, so plan on about late June through October.",
+    "q": "Proxy Falls Trailhead, Oregon",
+    "source": "https://www.eugenecascadescoast.org/outdoors/scenic-landscapes-nature/waterfalls/proxy-falls/",
+    "town": "Highway 242, McKenzie Pass"
+   },
+   {
+    "address": "",
+    "id": "salt-creek",
+    "lat": 43.6117,
+    "lng": -122.1283,
+    "name": "Salt Creek Falls",
+    "note": "A 286-foot plunge with a viewpoint close to the lot. Usually easiest from about May or June through October, once the snow clears.",
+    "q": "Salt Creek Falls, Oregon",
+    "source": "https://oregontails.org/hikes/best-oregon-waterfall-hikes/",
+    "town": "near Willamette Pass"
+   },
+   {
+    "address": "",
+    "id": "tumalo",
+    "lat": 44.0339,
+    "lng": -121.5669,
+    "name": "Tumalo Falls",
+    "note": "A short path to the viewpoint, with more falls up the trail. The road is gated for snow and usually opens in spring. Water peaks in May and June.",
+    "q": "Tumalo Falls trailhead, Bend, Oregon",
+    "source": "https://www.centraloregonweather.com/learn/waterfalls-near-bend-by-season",
+    "town": "west of Bend"
+   },
+   {
+    "address": "",
+    "id": "paulina",
+    "lat": 43.7122,
+    "lng": -121.2822,
+    "name": "Paulina Creek Falls",
+    "note": "Twin falls with short trails, from about half a mile. Usually reachable by car from about late May through October.",
+    "q": "Paulina Creek Falls trailhead, La Pine, Oregon",
+    "source": "https://www.explorersue.com/oregon-waterfalls/",
+    "town": "near La Pine"
+   },
+   {
+    "address": "",
+    "id": "steelhead",
+    "lat": 44.4164,
+    "lng": -121.2897,
+    "name": "Steelhead Falls",
+    "note": "A canyon trail to a wide, low falls on the Deschutes. Lovely in spring. Hot and exposed in midsummer, so go early.",
+    "q": "Steelhead Falls trailhead, Terrebonne, Oregon",
+    "source": "https://www.centraloregonweather.com/learn/waterfalls-near-bend-by-season",
+    "town": "near Terrebonne"
+   },
+   {
+    "address": "",
+    "id": "mill-barr",
+    "lat": 42.7403,
+    "lng": -122.4953,
+    "name": "Mill Creek and Barr Creek Falls",
+    "note": "An easy 1.5 mile round trip in Prospect State Scenic Viewpoint. You see both tall falls from across the canyon.",
+    "q": "Prospect State Scenic Viewpoint, Oregon",
+    "source": "https://www.alltrails.com/trail/us/oregon/barr-creek-falls-viewpoint-and-mill-creek-falls-trail",
+    "town": "Prospect"
+   },
+   {
+    "address": "",
+    "id": "national-creek",
+    "lat": 43.0314,
+    "lng": -122.3447,
+    "name": "National Creek Falls",
+    "note": "About a mile round trip down into a small gorge. Usually clear of snow from about June through October.",
+    "q": "National Creek Falls trailhead, Union Creek, Oregon",
+    "source": "https://roadmosttraveled.com/2023/11/chasing-waterfalls-in-prospect-oregon/",
+    "town": "near Union Creek"
+   },
+   {
+    "address": "",
+    "id": "plaikni",
+    "lat": 42.9094,
+    "lng": -122.0492,
+    "name": "Plaikni Falls",
+    "note": "An easy 2 mile round trip through old forest. Plan on about July through early October, when the park’s east side roads are open.",
+    "q": "Plaikni Falls trailhead, Crater Lake National Park, Oregon",
+    "source": "https://www.theoutbound.com/united-states/oregon/prospect/hiking?page=1",
+    "town": "Crater Lake National Park"
+   }
+  ],
+  "tip": "Low-elevation falls are fullest in spring. High Cascade falls open as the snow melts, often in June or July. Check the park or forest page the week you go."
+ },
+ {
+  "art": "bridge",
+  "color": 4,
+  "hint": "",
+  "id": "covered-bridges",
+  "name": "Covered Bridges",
+  "order": 3,
+  "sources": [
+   "https://www.google.com/maps/d/viewer?mid=1cd4IJcgKTVlJMaN27g1nsXeihr4",
+   "https://en.wikipedia.org/wiki/List_of_covered_bridges_in_Oregon"
+  ],
+  "spots": [
+   {
+    "address": "",
+    "id": "belknap-covered-bridge",
+    "lat": 44.1681,
+    "lng": -122.2284,
+    "name": "Belknap Covered Bridge",
+    "note": "Built in 1966, 120 feet long, over the McKenzie River. The fourth bridge on this spot.",
+    "q": "44.1681,-122.2284",
+    "town": "near Rainbow"
+   },
+   {
+    "address": "",
+    "id": "cannon-street-covered-bridge",
+    "lat": 43.9189,
+    "lng": -122.7818,
+    "name": "Cannon Street Covered Bridge",
+    "note": "A small bridge in the town of Lowell.",
+    "q": "43.9189,-122.7818",
+    "town": "near Lowell"
+   },
+   {
+    "address": "",
+    "id": "centennial-bridge",
+    "lat": 43.7975,
+    "lng": -123.0645,
+    "name": "Centennial Bridge",
+    "note": "Built in 1987, 84 feet long, over the Coast Fork Willamette River. Built from timbers saved from two older bridges. For walkers and bikes.",
+    "q": "43.7975,-123.0645",
+    "town": "near Cottage Grove"
+   },
+   {
+    "address": "",
+    "id": "chambers-railroad-bridge",
+    "lat": 43.7894,
+    "lng": -123.0697,
+    "name": "Chambers Railroad Bridge",
+    "note": "Built in 1925, 78 feet long, over the Coast Fork Willamette River. Oregon’s only remaining covered railroad bridge, rebuilt in 2011.",
+    "q": "43.7894,-123.0697",
+    "town": "near Cottage Grove"
+   },
+   {
+    "address": "",
+    "id": "coyote-creek-bridge",
+    "lat": 43.9698,
+    "lng": -123.3189,
+    "name": "Coyote Creek Bridge",
+    "note": "Built in 1922, 60 feet long, over Coyote Creek.",
+    "q": "43.9698,-123.3189",
+    "town": "near Crow"
+   },
+   {
+    "address": "",
+    "id": "currin-bridge",
+    "lat": 43.7931,
+    "lng": -122.9965,
+    "name": "Currin Bridge",
+    "note": "Built in 1925, 105 feet long, over the Row River.",
+    "q": "43.7931,-122.9965",
+    "town": "near Cottage Grove"
+   },
+   {
+    "address": "",
+    "id": "deadwood-covered-bridge",
+    "lat": 44.1436,
+    "lng": -123.7204,
+    "name": "Deadwood Covered Bridge",
+    "note": "Built in 1932, 105 feet long, over Deadwood Creek. The floor is banked for turning traffic.",
+    "q": "44.1436,-123.7204",
+    "town": "near Swisshome"
+   },
+   {
+    "address": "",
+    "id": "dorena-bridge",
+    "lat": 43.7376,
+    "lng": -122.8837,
+    "name": "Dorena Bridge",
+    "note": "Built in 1949, 105 feet long, over the Row River.",
+    "q": "43.7376,-122.8837",
+    "town": "near Dorena"
+   },
+   {
+    "address": "",
+    "id": "ernest-bridge",
+    "lat": 44.2015,
+    "lng": -122.8365,
+    "name": "Ernest Bridge",
+    "note": "Built in 1938, 75 feet long, over the Mohawk River. Also spelled Earnest.",
+    "q": "44.2015,-122.8365",
+    "town": "near Marcola"
+   },
+   {
+    "address": "",
+    "id": "goodpasture-bridge",
+    "lat": 44.1484,
+    "lng": -122.588,
+    "name": "Goodpasture Bridge",
+    "note": "Built in 1938, 165 feet long, over the McKenzie River. One of the longest in the state, right beside Highway 126.",
+    "q": "44.1484,-122.5880",
+    "town": "near Vida"
+   },
+   {
+    "address": "",
+    "id": "lake-creek-bridge",
+    "lat": 44.1043,
+    "lng": -123.6737,
+    "name": "Lake Creek Bridge",
+    "note": "Built in 1925, 105 feet long, over Lake Creek. Also called Nelson Mountain Bridge.",
+    "q": "44.1043,-123.6737",
+    "town": "near Greenleaf"
+   },
+   {
+    "address": "",
+    "id": "lowell-covered-bridge",
+    "lat": 43.9095,
+    "lng": -122.7793,
+    "name": "Lowell Covered Bridge",
+    "note": "Built in 1945, 165 feet long, over the Middle Fork Willamette River. One of the longest in the state.",
+    "q": "43.9095,-122.7793",
+    "town": "near Lowell"
+   },
+   {
+    "address": "",
+    "id": "mosby-creek-covered-bridge",
+    "lat": 43.7781,
+    "lng": -123.0049,
+    "name": "Mosby Creek Covered Bridge",
+    "note": "Built in 1920, 90 feet long, over Mosby Creek.",
+    "q": "43.7781,-123.0049",
+    "town": "near Cottage Grove"
+   },
+   {
+    "address": "",
+    "id": "office-bridge",
+    "lat": 43.7584,
+    "lng": -122.4957,
+    "name": "Office Bridge",
+    "note": "Built in 1944, 180 feet long, over the North Fork Middle Fork Willamette River. The longest on this list.",
+    "q": "43.7584,-122.4957",
+    "town": "near Westfir"
+   },
+   {
+    "address": "",
+    "id": "parvin-bridge",
+    "lat": 43.8995,
+    "lng": -122.823,
+    "name": "Parvin Bridge",
+    "note": "Built in 1921, 75 feet long, over Lost Creek.",
+    "q": "43.8995,-122.8230",
+    "town": "near Dexter"
+   },
+   {
+    "address": "",
+    "id": "pengra-covered-bridge",
+    "lat": 43.9661,
+    "lng": -122.8455,
+    "name": "Pengra Covered Bridge",
+    "note": "Built in 1938, 120 feet long, over Fall Creek.",
+    "q": "43.9661,-122.8455",
+    "town": "near Jasper"
+   },
+   {
+    "address": "",
+    "id": "stewart-covered-bridge",
+    "lat": 43.766,
+    "lng": -122.9941,
+    "name": "Stewart Covered Bridge",
+    "note": "Built in 1930, 60 feet long, over Mosby Creek.",
+    "q": "43.7660,-122.9941",
+    "town": "Walden, near Cottage Grove"
+   },
+   {
+    "address": "",
+    "id": "unity-covered-bridge",
+    "lat": 43.9448,
+    "lng": -122.7753,
+    "name": "Unity Covered Bridge",
+    "note": "Built in 1936, 90 feet long, over Fall Creek.",
+    "q": "43.9448,-122.7753",
+    "town": "near Lowell"
+   },
+   {
+    "address": "",
+    "id": "wendling-covered-bridge",
+    "lat": 44.1914,
+    "lng": -122.7988,
+    "name": "Wendling Covered Bridge",
+    "note": "Built in 1938, 60 feet long, over Mill Creek.",
+    "q": "44.1914,-122.7988",
+    "town": "Wendling, near Marcola"
+   },
+   {
+    "address": "",
+    "id": "wildcat-creek-bridge",
+    "lat": 44.003,
+    "lng": -123.655,
+    "name": "Wildcat Creek Bridge",
+    "note": "Built in 1925, 75 feet long, over Wildcat Creek.",
+    "q": "44.0030,-123.6550",
+    "town": "near Walton"
+   },
+   {
+    "address": "",
+    "id": "crawfordsville-bridge",
+    "lat": 44.3575,
+    "lng": -122.8606,
+    "name": "Crawfordsville Bridge",
+    "note": "Built in 1932, 105 feet long, over the Calapooia River.",
+    "q": "44.3575,-122.8606",
+    "town": "near Crawfordsville"
+   },
+   {
+    "address": "",
+    "id": "gilkey-covered-bridge",
+    "lat": 44.6879,
+    "lng": -122.9035,
+    "name": "Gilkey Covered Bridge",
+    "note": "Built in 1939, 120 feet long, over Thomas Creek.",
+    "q": "44.6879,-122.9035",
+    "town": "near Crabtree"
+   },
+   {
+    "address": "",
+    "id": "hannah-bridge",
+    "lat": 44.7121,
+    "lng": -122.7184,
+    "name": "Hannah Bridge",
+    "note": "Built in 1936, 105 feet long, over Thomas Creek. Named for early settler John Joseph Hannah.",
+    "q": "44.7121,-122.7184",
+    "town": "near Scio"
+   },
+   {
+    "address": "",
+    "id": "hoffman-covered-bridge",
+    "lat": 44.6533,
+    "lng": -122.8904,
+    "name": "Hoffman Covered Bridge",
+    "note": "Built in 1936, 90 feet long, over Crabtree Creek.",
+    "q": "44.6533,-122.8904",
+    "town": "near Crabtree"
+   },
+   {
+    "address": "",
+    "id": "joel-whittemore-covered-bridge",
+    "lat": 44.3999,
+    "lng": -122.7425,
+    "name": "Joel Whittemore Covered Bridge",
+    "note": "",
+    "q": "44.3999,-122.7425",
+    "town": "near Sweet Home"
+   },
+   {
+    "address": "",
+    "id": "larwood-bridge",
+    "lat": 44.6303,
+    "lng": -122.7408,
+    "name": "Larwood Bridge",
+    "note": "Built in 1939, 105 feet long, over Crabtree Creek. Where Roaring River meets Crabtree Creek.",
+    "q": "44.6303,-122.7408",
+    "town": "near Crabtree"
+   },
+   {
+    "address": "",
+    "id": "shimanek-bridge",
+    "lat": 44.7157,
+    "lng": -122.8044,
+    "name": "Shimanek Bridge",
+    "note": "Built in 1966, 105 feet long, over Thomas Creek.",
+    "q": "44.7157,-122.8044",
+    "town": "near Scio"
+   },
+   {
+    "address": "",
+    "id": "short-covered-bridge",
+    "lat": 44.3915,
+    "lng": -122.5099,
+    "name": "Short Covered Bridge",
+    "note": "Built in 1945, 105 feet long, over the South Santiam River.",
+    "q": "44.3915,-122.5099",
+    "town": "near Cascadia"
+   },
+   {
+    "address": "",
+    "id": "stayton-jordan-covered-bridge",
+    "lat": 44.7987,
+    "lng": -122.7859,
+    "name": "Stayton-Jordan Covered Bridge",
+    "note": "Built in 1998, 90 feet long, over the Salem Power Canal. In a city park. It replaced a 1937 bridge that had been moved here.",
+    "q": "44.7987,-122.7859",
+    "town": "near Stayton"
+   },
+   {
+    "address": "",
+    "id": "weddle-covered-bridge",
+    "lat": 44.3946,
+    "lng": -122.7266,
+    "name": "Weddle Covered Bridge",
+    "note": "Built in 1937, 120 feet long, over Ames Creek. Taken down in 1987 and rebuilt here in 1990.",
+    "q": "44.3946,-122.7266",
+    "town": "near Sweet Home"
+   },
+   {
+    "address": "",
+    "id": "chitwood-bridge",
+    "lat": 44.6542,
+    "lng": -123.8177,
+    "name": "Chitwood Bridge",
+    "note": "Built in 1926, 96 feet long, over the Yaquina River.",
+    "q": "44.6542,-123.8177",
+    "town": "near Chitwood"
+   },
+   {
+    "address": "",
+    "id": "drift-creek-covered-bridge",
+    "lat": 44.9931,
+    "lng": -123.8864,
+    "name": "Drift Creek Covered Bridge",
+    "note": "Built in 1914, 66 feet long, over Bear Creek. By tradition the oldest covered bridge in Oregon, moved and rebuilt at this site.",
+    "q": "44.9931,-123.8864",
+    "town": "near Rose Lodge"
+   },
+   {
+    "address": "",
+    "id": "fisher-school-covered-bridge",
+    "lat": 44.2916,
+    "lng": -123.8414,
+    "name": "Fisher School Covered Bridge",
+    "note": "Built in 1919, 72 feet long, over Five Rivers. Also called Five Rivers Covered Bridge.",
+    "q": "44.2916,-123.8414",
+    "town": "near Fisher"
+   },
+   {
+    "address": "",
+    "id": "harris-covered-bridge",
+    "lat": 44.5801,
+    "lng": -123.4602,
+    "name": "Harris Covered Bridge",
+    "note": "Built in 1929, 75 feet long, over the Marys River.",
+    "q": "44.5801,-123.4602",
+    "town": "near Wren"
+   },
+   {
+    "address": "",
+    "id": "hayden-covered-bridge",
+    "lat": 44.3833,
+    "lng": -123.6308,
+    "name": "Hayden Covered Bridge",
+    "note": "Built in 1918, 91 feet long, over the Alsea River.",
+    "q": "44.3833,-123.6308",
+    "town": "near Alsea"
+   },
+   {
+    "address": "",
+    "id": "irish-bend-covered-bridge",
+    "lat": 44.5666,
+    "lng": -123.3008,
+    "name": "Irish Bend Covered Bridge",
+    "note": "Built in 1954, 60 feet long, over Oak Creek.",
+    "q": "44.5666,-123.3008",
+    "town": "near Corvallis"
+   },
+   {
+    "address": "",
+    "id": "ritner-creek-covered-bridge",
+    "lat": 44.7282,
+    "lng": -123.4418,
+    "name": "Ritner Creek Covered Bridge",
+    "note": "Built in 1927, 73 feet long, over Ritner Creek. The last covered bridge on an Oregon state highway, retired in 1976.",
+    "q": "44.7282,-123.4418",
+    "town": "near Pedee"
+   },
+   {
+    "address": "",
+    "id": "yachats-covered-bridge",
+    "lat": 44.31,
+    "lng": -123.9698,
+    "name": "Yachats Covered Bridge",
+    "note": "Built in 1938, 42 feet long, over the North Fork Yachats River. One of the shortest in the state. A good add-on to a coast trip.",
+    "q": "44.3100,-123.9698",
+    "town": "near Yachats"
+   },
+   {
+    "address": "",
+    "id": "antelope-creek-bridge",
+    "lat": 42.4721,
+    "lng": -122.8003,
+    "name": "Antelope Creek Bridge",
+    "note": "Built in 1922, 58 feet long, over Little Butte Creek. Moved into town from Antelope Creek.",
+    "q": "42.4721,-122.8003",
+    "town": "near Eagle Point"
+   },
+   {
+    "address": "",
+    "id": "cavitt-creek-covered-bridge",
+    "lat": 43.2444,
+    "lng": -123.0217,
+    "name": "Cavitt Creek Covered Bridge",
+    "note": "Built in 1943, 70 feet long, over the Little River. Raw log supports, with an opening shaped for log trucks.",
+    "q": "43.2444,-123.0217",
+    "town": "near Peel"
+   },
+   {
+    "address": "",
+    "id": "grave-creek-bridge",
+    "lat": 42.6361,
+    "lng": -123.3776,
+    "name": "Grave Creek Bridge",
+    "note": "Built in 1920, 105 feet long, over Grave Creek. You can see it from I-5.",
+    "q": "42.6361,-123.3776",
+    "town": "near Sunny Valley"
+   },
+   {
+    "address": "",
+    "id": "horse-creek-covered-bridge",
+    "lat": 43.0233,
+    "lng": -123.2901,
+    "name": "Horse Creek Covered Bridge",
+    "note": "Built in 1930, 105 feet long, over Myrtle Creek. Moved here from Lane County and rebuilt in 1990. For walkers only.",
+    "q": "43.0233,-123.2901",
+    "town": "near Myrtle Creek"
+   },
+   {
+    "address": "",
+    "id": "lost-creek-bridge",
+    "lat": 42.3802,
+    "lng": -122.5796,
+    "name": "Lost Creek Bridge",
+    "note": "Built in 1919, 39 feet long, over Lost Creek. One of the shortest in the state.",
+    "q": "42.3802,-122.5796",
+    "town": "near Lake Creek"
+   },
+   {
+    "address": "",
+    "id": "mckee-covered-bridge",
+    "lat": 42.1258,
+    "lng": -123.0727,
+    "name": "McKee Covered Bridge",
+    "note": "Built in 1917, 122 feet long, over the Applegate River. Closed to vehicles.",
+    "q": "42.1258,-123.0727",
+    "town": "near Ruch"
+   },
+   {
+    "address": "",
+    "id": "milo-academy-covered-bridge",
+    "lat": 42.9352,
+    "lng": -123.0391,
+    "name": "Milo Academy Covered Bridge",
+    "note": "Built in 1962, 100 feet long, over the South Umpqua River. A steel bridge in a wooden house.",
+    "q": "42.9352,-123.0391",
+    "town": "near Milo"
+   },
+   {
+    "address": "",
+    "id": "neal-lane-covered-bridge",
+    "lat": 43.0195,
+    "lng": -123.2742,
+    "name": "Neal Lane Covered Bridge",
+    "note": "Built in 1939, 42 feet long, over South Myrtle Creek. One of the shortest in the state, built for about $1,000.",
+    "q": "43.0195,-123.2742",
+    "town": "near Myrtle Creek"
+   },
+   {
+    "address": "",
+    "id": "pass-creek-covered-bridge",
+    "lat": 43.6607,
+    "lng": -123.3166,
+    "name": "Pass Creek Covered Bridge",
+    "note": "Built in 1925, 61 feet long, over Pass Creek. Closed in 1981 and rebuilt nearby.",
+    "q": "43.6607,-123.3166",
+    "town": "near Drain"
+   },
+   {
+    "address": "",
+    "id": "rochester-covered-bridge",
+    "lat": 43.4021,
+    "lng": -123.3631,
+    "name": "Rochester Covered Bridge",
+    "note": "Built in 1933, 80 feet long, over Calapooya Creek. Look for the side windows with curved tops.",
+    "q": "43.4021,-123.3631",
+    "town": "near Sutherlin"
+   },
+   {
+    "address": "",
+    "id": "sandy-creek-covered-bridge",
+    "lat": 43.0064,
+    "lng": -123.8917,
+    "name": "Sandy Creek Covered Bridge",
+    "note": "Built in 1921, 60 feet long, over Sandy Creek. For walkers only.",
+    "q": "43.0064,-123.8917",
+    "town": "near Remote"
+   },
+   {
+    "address": "",
+    "id": "wimer-covered-bridge",
+    "lat": 42.5381,
+    "lng": -123.1498,
+    "name": "Wimer Covered Bridge",
+    "note": "Built in 1927, 85 feet long, over Evans Creek. Collapsed in 2003 and rebuilt in 2008.",
+    "q": "42.5381,-123.1498",
+    "town": "near Wimer"
+   },
+   {
+    "address": "",
+    "id": "cedar-crossing-bridge",
+    "lat": 45.4721,
+    "lng": -122.5238,
+    "name": "Cedar Crossing Bridge",
+    "note": "Built in 1982, 60 feet long, over Johnson Creek. The only covered bridge in Multnomah County.",
+    "q": "45.4721,-122.5238",
+    "town": "southeast Portland"
+   },
+   {
+    "address": "",
+    "id": "gallon-house-bridge",
+    "lat": 45.0321,
+    "lng": -122.7982,
+    "name": "Gallon House Bridge",
+    "note": "Built in 1917, 84 feet long, over Abiqua Creek.",
+    "q": "45.0321,-122.7982",
+    "town": "near Silverton"
+   },
+   {
+    "address": "",
+    "id": "rock-o-the-range-covered-bridge",
+    "lat": 44.1224,
+    "lng": -121.2869,
+    "name": "Rock O’ the Range Covered Bridge",
+    "note": "Built in 1963, 42 feet long, over the Swalley Canal. The only covered bridge east of the Cascades.",
+    "q": "44.1224,-121.2869",
+    "town": "near Bend"
+   },
+   {
+    "address": "",
+    "id": "silverton-creek-covered-pedestrian-bridge",
+    "lat": 45.0045,
+    "lng": -122.7831,
+    "name": "Silverton Creek Covered Pedestrian Bridge",
+    "note": "A footbridge in downtown Silverton.",
+    "q": "45.0045,-122.7831",
+    "town": "near Silverton"
+   }
+  ],
+  "tip": ""
+ }
+]
