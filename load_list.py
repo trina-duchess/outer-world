@@ -115,6 +115,10 @@ def names(h):
     return seen
 
 
+NOTFOUND = []
+TOWN = {'city', 'town', 'village', 'hamlet', 'county', 'state', 'suburb', 'postcode', 'road', 'municipality', 'locality', 'neighbourhood'}
+
+
 def lookup(ns, src):
     out = []
     for n in ns[:MAX_LOOKUPS]:
@@ -122,9 +126,9 @@ def lookup(ns, src):
         try: r = json.loads(get('https://nominatim.openstreetmap.org/search?' + q)[0])
         except Exception as e: print('lookup', n, e); r = []
         time.sleep(1.1)
-        if not r: continue
+        if not r or r[0].get('addresstype') in TOWN: NOTFOUND.append(n); continue
         words = {w for w in re.findall(r'[a-z]{3,}', n.lower())} - COMMON; hit = set(re.findall(r'[a-z]{3,}', r[0].get('display_name', '').split(',')[0].lower()))
-        if words and not words & hit: continue
+        if words and not words & hit: NOTFOUND.append(n); continue
         out.append(place(n, r[0]['lat'], r[0]['lon'], '', src, True))
     return out
 
@@ -158,7 +162,7 @@ def main():
     os.makedirs('results', exist_ok=True)
     for f in sorted(os.listdir('requests')):
         if not re.fullmatch(r'[\w-]{4,40}\.json', f): continue
-        path = 'requests/' + f; res = dict(places=[], missed=[], outside=0)
+        NOTFOUND.clear(); path = 'requests/' + f; res = dict(places=[], missed=[], outside=0)
         try:
             for url in json.load(open(path)).get('urls', [])[:8]:
                 try:
@@ -173,7 +177,8 @@ def main():
         for p in res['places']:
             k = (p['name'].lower(), round(p['lat'], 2), round(p['lng'], 2))
             if k not in seen: seen.add(k); keep.append(p)
-        res['places'] = keep[:600]
+        have = ' '.join(p['name'].lower() for p in keep); res['places'] = keep[:600]
+        res['notfound'] = [n for n in dict.fromkeys(NOTFOUND) if n.lower() not in have][:25]
         for old in os.listdir('results'):
             if old.endswith('.json') and old != f: os.remove('results/' + old)
         json.dump(res, open('results/' + f, 'w'), ensure_ascii=False); os.remove(path); print(f, len(keep), 'places')
