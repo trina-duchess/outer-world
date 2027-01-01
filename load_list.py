@@ -279,7 +279,9 @@ def page_facts(h):
         if q: adds.extend(addresses(urllib.parse.unquote_plus(q[1])))
     t = text(h); adds.extend(addresses(t))
     for m in re.finditer(rf"(?i:address):?\s*(\d{{1,6}}\s+(?:[\w.'’#-]+\s+){{0,5}}?(?i:{STREET})\b\.?),?\s+([A-Z][a-z]+(?:\s(?:City|Grove|Village|Oswego|Beach|Falls|River|Bay|Point|Angel))?)", t):
-        if not any(x.startswith(m[1][:12]) for x in adds): adds.append(f"{m[1].rstrip('.')}, {m[2]}, OR")
+        if not any(x.startswith(m[1][:12]) and x.count(',') > 1 for x in adds): adds.append(f"{m[1].rstrip('.')}, {m[2]}, OR")
+    # An address needs a number and a town, or a map could send someone to the wrong 4th Ave.
+    adds = [x for x in adds if re.match(r'\d', x) and (x.count(',') > 1 or re.search(r'\d{5}$', x))]
     return spots, adds, text(meta.get('og:description') or meta.get('description') or '')
 
 
