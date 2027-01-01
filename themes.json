@@ -1268,5 +1268,138 @@
     "lng": -121.7508
    }
   ]
+ },
+ {
+  "id": "nature-parks-mychs2rr",
+  "name": "Nature Parks",
+  "color": 2,
+  "order": 1798777667079,
+  "tip": "",
+  "hint": "",
+  "sources": [
+   "https://www.oregonmetro.gov/places?keywords=&type%5Bpark%5D=park"
+  ],
+  "spots": [
+   {
+    "id": "blue-lake-regional-park",
+    "name": "Blue Lake Regional Park",
+    "town": "near Fairview, OR",
+    "address": "",
+    "note": "",
+    "source": "https://www.oregonmetro.gov/places?keywords=&type%5Bpark%5D=park",
+    "lat": 45.556,
+    "lng": -122.4524,
+    "fixed": true,
+    "check": true
+   },
+   {
+    "id": "broughton-beach",
+    "name": "Broughton Beach",
+    "town": "near Gen Electric, OR",
+    "address": "",
+    "note": "",
+    "source": "https://www.oregonmetro.gov/places?keywords=&type%5Bpark%5D=park",
+    "lat": 45.6004,
+    "lng": -122.6147,
+    "fixed": true,
+    "check": true
+   },
+   {
+    "id": "canemah-bluff-nature-park",
+    "name": "Canemah Bluff Nature Park",
+    "town": "near West Linn, OR",
+    "address": "",
+    "note": "",
+    "source": "https://www.oregonmetro.gov/places?keywords=&type%5Bpark%5D=park",
+    "lat": 45.3373,
+    "lng": -122.6358,
+    "fixed": true,
+    "check": true
+   },
+   {
+    "id": "chehalem-ridge-nature-park",
+    "name": "Chehalem Ridge Nature Park",
+    "town": "near Gaston, OR",
+    "address": "",
+    "note": "",
+    "source": "https://www.oregonmetro.gov/places?keywords=&type%5Bpark%5D=park",
+    "lat": 45.4501,
+    "lng": -123.0866,
+    "fixed": true,
+    "check": true
+   },
+   {
+    "id": "chinook-landing-marine-park",
+    "name": "Chinook Landing Marine Park",
+    "town": "near Fairview, OR",
+    "address": "",
+    "note": "",
+    "source": "https://www.oregonmetro.gov/places?keywords=&type%5Bpark%5D=park",
+    "lat": 45.56,
+    "lng": -122.442,
+    "fixed": true,
+    "check": true
+   },
+   {
+    "id": "cooper-mountain-nature-park",
+    "name": "Cooper Mountain Nature Park",
+    "town": "near Beaverton, OR",
+    "address": "",
+    "note": "",
+    "source": "https://www.oregonmetro.gov/places?keywords=&type%5Bpark%5D=park",
+    "lat": 45.4481,
+    "lng": -122.8727,
+    "fixed": true,
+    "check": true
+   },
+   {
+    "id": "farmington-paddle-launch",
+    "name": "Farmington Paddle Launch",
+    "town": "near Hillsboro, OR",
+    "address": "",
+    "note": "",
+    "source": "https://www.oregonmetro.gov/places?keywords=&type%5Bpark%5D=park",
+    "lat": 45.45,
+    "lng": -122.9486,
+    "fixed": true,
+    "check": true
+   },
+   {
+    "id": "graham-oaks-nature-park",
+    "name": "Graham Oaks Nature Park",
+    "town": "near Wilsonville, OR",
+    "address": "",
+    "note": "",
+    "source": "https://www.oregonmetro.gov/places?keywords=&type%5Bpark%5D=park",
+    "lat": 45.3007,
+    "lng": -122.8034,
+    "fixed": true,
+    "check": true
+   },
+   {
+    "id": "howell-territorial-park",
+    "name": "Howell Territorial Park",
+    "town": "near Portland, OR",
+    "address": "",
+    "note": "",
+    "source": "https://www.oregonmetro.gov/places?keywords=&type%5Bpark%5D=park",
+    "lat": 45.6437,
+    "lng": -122.8156,
+    "fixed": true,
+    "check": true
+   },
+   {
+    "id": "killin-wetlands-nature-park",
+    "name": "Killin Wetlands Nature Park",
+    "town": "near Forest Grove, OR",
+    "address": "",
+    "note": "",
+    "source": "https://www.oregonmetro.gov/places?keywords=&type%5Bpark%5D=park",
+    "lat": 45.6161,
+    "lng": -123.1335,
+    "fixed": true,
+    "check": true
+   }
+  ]
  }
 ]
