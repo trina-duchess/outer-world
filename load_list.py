@@ -183,7 +183,8 @@ def page_facts(h):
         elif isinstance(x, dict):
             a, g = x.get('address'), x.get('geo')
             if isinstance(a, dict) and a.get('streetAddress'):
-                adds.append(text(f"{a['streetAddress']}, {a.get('addressLocality') or ''}, {ABBR.get(str(a.get('addressRegion') or 'OR').upper(), a.get('addressRegion'))} {a.get('postalCode') or ''}"))
+                whole = addresses(text(a['streetAddress']))
+                adds.append(whole[0] if whole else text(f"{a['streetAddress']}, {a.get('addressLocality') or ''}, {ABBR.get(str(a.get('addressRegion') or 'OR').upper(), a.get('addressRegion'))} {a.get('postalCode') or ''}"))
             elif isinstance(a, str): adds.extend(addresses(text(a)))
             if isinstance(g, dict) and g.get('latitude'): spots.append((g['latitude'], g.get('longitude')))
             [walk(y) for y in x.values()]
