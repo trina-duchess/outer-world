@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 
 UA = 'outer-world-day-trips/1.0 (+https://github.com/trina-duchess/outer-world)'
 BOX = (40.5, 47.7, -124.9, -116.8)
-MAX_BYTES, MAX_LOOKUPS = 15_000_000, 45
+MAX_BYTES, MAX_LOOKUPS, MAX_PAGES = 15_000_000, 90, 15
 
 
 def get(url):
@@ -104,13 +104,18 @@ SKIP = re.compile(r'(?i)\?|^(how|why|what|where|when|who|best|top|tips?|faq|abou
 COMMON = set('the of at and in on park state falls bridge covered winery vineyard vineyards trail lake creek river area scenic natural oregon farm museum garden gardens beach mountain mount hot springs'.split())
 
 
-def names(h):
+def names(h, base=''):
+    """Headings that look like places, each with the link to its own page if it has one."""
     body = re.sub(r'(?is)<(nav|header|footer|aside|form)\b.*?</\1>', ' ', h); seen = []
     for level in (r'h2', r'h3', r'h4', r'strong'):
         got = []
-        for x in re.findall(rf'(?is)<{level}\b[^>]*>(.*?)</{level}>', body):
+        for m in re.finditer(rf'(?is)<{level}\b[^>]*>(.*?)</{level}>', body):
+            x = m[1]; a = re.search(r'(?is)<a\b[^>]*href=["\']([^"\']+)', x)
+            if not a:
+                before = body[max(0, m.start() - 3000):m.start()]; k = before.lower().rfind('<a ')
+                a = re.search(r'(?is)^<a\b[^>]*href=["\']([^"\']+)', before[k:]) if k >= 0 and '</a' not in before[k:].lower() else None
             t = re.sub(r'^\W*#?\d{1,3}\s*[.):–-]\s*', '', text(x)); t = re.split(r'\s[–—|]\s|\s-\s|:\s', t)[0].strip(' .')
-            if 3 < len(t) < 70 and not SKIP.search(t) and len(t.split()) < 10 and t not in got: got.append(t)
+            if 3 < len(t) < 70 and not SKIP.search(t) and len(t.split()) < 10 and t not in [g[0] for g in got]: got.append((t, urllib.parse.urljoin(base, html.unescape(a[1])).split('#')[0] if a else ''))
         if len(got) > len(seen) * 1.5: seen = got
     return seen
 
@@ -133,6 +138,63 @@ def lookup(ns, src):
     return out
 
 
+PAGE = r'(?:page|paged|pg|pagenum|page_num|pageno|start|offset)'
+
+
+def more_pages(url, h):
+    """The other pages of a list that is split up: ?page=2, /page/2/ and the like."""
+    def key(u):
+        s = urllib.parse.urlsplit(u); q = [(k, v) for k, v in urllib.parse.parse_qsl(s.query, keep_blank_values=True)]
+        n = next((v for k, v in q if re.fullmatch(PAGE, k, re.I) and v.isdigit()), None); m = re.search(r'/page/(\d+)/?$', s.path)
+        path = re.sub(r'/page/\d+/?$', '', s.path).rstrip('/')
+        return (s.netloc.replace('www.', ''), path, tuple(sorted((k, v) for k, v in q if v and not re.fullmatch(PAGE, k, re.I)))), (m[1] if m else n)
+    home, n0 = key(url); seen, out, todo = {n0}, [], [h]
+    # A link with no number is the same page as the first one in the list.
+    while todo and len(out) < MAX_PAGES:
+        for a in re.findall(r'(?is)<a\b[^>]*href=["\']([^"\'#]+)', todo.pop(0)):
+            u = urllib.parse.urljoin(url, html.unescape(a)); k, n = key(u)
+            if k != home or n is None or n in seen or len(out) >= MAX_PAGES: continue
+            seen.add(n)
+            try: x = get(u)[0].decode('utf-8', 'replace')
+            except Exception as e: print('page', u, repr(e)); continue
+            out.append(x); todo.append(x); time.sleep(.3)
+    return out
+
+
+def from_own_pages(found, url):
+    """Open each place's own page for its address. Anything that repeats across pages is the site's own address."""
+    host = urllib.parse.urlsplit(url).netloc.replace('www.', ''); facts, out, rest = [], [], []
+    for n, u in found[:MAX_LOOKUPS]:
+        f = None
+        if u and urllib.parse.urlsplit(u).netloc.replace('www.', '') == host and u.rstrip('/') != url.rstrip('/'):
+            try: f = page_facts(get(u)[0].decode('utf-8', 'replace'))
+            except Exception as e: print('own page', u, repr(e))
+            time.sleep(.3)
+        facts.append((n, u, f))
+    count = {}
+    for _, _, f in facts:
+        for x in set(f[0]) | set(f[1]) if f else (): count[x] = count.get(x, 0) + 1
+    common = {x for x, c in count.items() if c > 2 or (c > 1 and len(facts) < 5)}
+    for n, u, f in facts:
+        p = None
+        if f:
+            adds = [a for a in dict.fromkeys(f[1]) if a not in common][:2]
+            s = next((s for s in f[0] if s not in common), None); got = adds[0] if adds else ''
+            p = place(n, s[0], s[1], f[2][:200], u) if s else None
+            for a in adds if not p else ():
+                g = geocode(a)
+                if g: p = place(n, g[0], g[1], f[2][:200], u); got = a; break
+            if p and inside(p):
+                if got: p['address'] = got[:140]
+            else: p = None
+        if p: out.append(p)
+        else:
+            q = lookup([n], u or url)
+            if f and q and q[0]: q[0]['note'] = f[2][:200]
+            out += [x for x in q if x]
+    return out
+
+
 def read(url, depth=0):
     m = re.search(r'google\.[a-z.]+/maps/d/.*?[?&]mid=([\w-]+)', html.unescape(url))
     if m:
@@ -145,7 +207,8 @@ def read(url, depth=0):
     if head[:1] in (b'{', b'['):
         j = json.loads(raw); return from_geojson(j if isinstance(j, dict) else {'features': j}, url)
     c = re.search(r'charset=([\w-]+)', kind); h = raw.decode(c[1] if c else 'utf-8', 'replace')
-    out = [p for p in from_rows(h, url) if p]
+    sheets = [h] + (more_pages(url, h) if depth == 0 else []); print(url, len(sheets), 'pages')
+    out = [p for x in sheets for p in from_rows(x, url) if p]
     if len(out) > 2: return out
     if depth == 0:
         mids = list(dict.fromkeys(re.findall(r'google\.[a-z.]+/maps/d/[^"\'\s]*?[?&](?:amp;)?mid=([\w-]+)', h)))[:3]
@@ -153,9 +216,12 @@ def read(url, depth=0):
             try: out += [p for p in read('https://www.google.com/maps/d/viewer?mid=' + i, 1) if p]
             except Exception as e: print('embedded map', e)
         if out: return out
-    out += [p for p in from_page_data(h, url) if p]
+    out += [p for x in sheets for p in from_page_data(x, url) if p]
     if len(out) > 2: return out
-    return out + [p for p in lookup(names(h), url) if p]
+    found = {}
+    for x in sheets:
+        for n, u in names(x, url): found.setdefault(n, u)
+    return out + from_own_pages(list(found.items()), url)
 
 
 STREET = r"(?:street|st|avenue|ave|road|rd|highway|hwy|drive|dr|lane|ln|boulevard|blvd|way|court|ct|loop|place|pl|parkway|pkwy|circle|terrace|trail|route|99[ew])"
