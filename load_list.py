@@ -158,13 +158,124 @@ def read(url, depth=0):
     return out + [p for p in lookup(names(h), url) if p]
 
 
+STREET = r"(?:street|st|avenue|ave|road|rd|highway|hwy|drive|dr|lane|ln|boulevard|blvd|way|court|ct|loop|place|pl|parkway|pkwy|circle|terrace|trail|route|99[ew])"
+ABBR = {'OR': 'OR', 'ORE': 'OR', 'OREGON': 'OR', 'WA': 'WA', 'WASHINGTON': 'WA'}
+
+
+def addresses(t):
+    """Street addresses in plain text, such as 895 W Main St, Silverton, OR 97381."""
+    out = []
+    for m in re.finditer(r"[,\s|•·]+(OR|Ore|Oregon|OREGON|WA|Washington)\b\.?[,\s]*(\d{5})?(?:-\d{4})?", t):
+        pre = t[max(0, m.start() - 90):m.start()]
+        for n in reversed(list(re.finditer(r'(?<![\w.-])\d{1,6}(?=\s+\S)', pre))):
+            a = pre[n.start():]
+            k = re.search(rf'(?i)^\d+\s+(?:[\w.\'’#-]+\s+){{0,5}}?{STREET}\b\.?', a)
+            if k and len(a) > k.end() + 2:
+                out.append(re.sub(r'\s*[|•·]\s*|\s+,', ', ', f"{a}, {ABBR[m[1].upper()]} {m[2] or ''}").strip()); break
+    return out
+
+
+def page_facts(h):
+    """What one page says about where it is: exact spots, then written addresses."""
+    spots, adds = [], []
+    def walk(x):
+        if isinstance(x, list): [walk(y) for y in x]
+        elif isinstance(x, dict):
+            a, g = x.get('address'), x.get('geo')
+            if isinstance(a, dict) and a.get('streetAddress'):
+                adds.append(text(f"{a['streetAddress']}, {a.get('addressLocality') or ''}, {ABBR.get(str(a.get('addressRegion') or 'OR').upper(), a.get('addressRegion'))} {a.get('postalCode') or ''}"))
+            elif isinstance(a, str): adds.extend(addresses(text(a)))
+            if isinstance(g, dict) and g.get('latitude'): spots.append((g['latitude'], g.get('longitude')))
+            [walk(y) for y in x.values()]
+    for s in re.findall(r'(?is)<script[^>]+application/ld\+json[^>]*>(.*?)</script>', h):
+        try: walk(json.loads(s))
+        except ValueError: pass
+    meta = {}
+    for tag in re.findall(r'(?is)<meta\b[^>]*>', h):
+        k = re.search(r'(?i)(?:name|property)=["\']([^"\']+)', tag); v = re.search(r'(?is)content=(?:"([^"]*)"|\'([^\']*)\')', tag)
+        if k and v: meta.setdefault(k[1].lower(), html.unescape(v[1] or v[2] or ''))
+    if meta.get('place:location:latitude'): spots.append((meta['place:location:latitude'], meta.get('place:location:longitude')))
+    g = re.match(r'\s*(-?\d+\.\d+)\s*[;,]\s*(-?\d+\.\d+)', meta.get('geo.position') or meta.get('icbm') or '')
+    if g: spots.append((g[1], g[2]))
+    for u in re.findall(r'(?i)(?:href|src)=["\']([^"\']*(?:google\.[a-z.]+/maps|maps\.google|maps\.apple)[^"\']*)', h):
+        s = map_spot(u)
+        if s: spots.append(s)
+        q = re.search(r'[?&](?:q|query|daddr|destination|address)=([^&]+)', html.unescape(u))
+        if q: adds.extend(addresses(urllib.parse.unquote_plus(q[1])))
+    adds.extend(addresses(text(h)))
+    return spots, adds, text(meta.get('og:description') or meta.get('description') or '')
+
+
+def map_spot(u):
+    u = urllib.parse.unquote(html.unescape(u))
+    m = re.search(r'!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)', u) or re.search(r'[@=/](4\d\.\d+),\s*(-1[12]\d\.\d+)', u)
+    if m: return m[1], m[2]
+    m = re.search(r'!2d(-1[12]\d\.\d+)!3d(4\d\.\d+)', u)
+    return (m[2], m[1]) if m else None
+
+
+def geocode(a):
+    """A written street address to a point: US Census first, then OpenStreetMap."""
+    try:
+        q = urllib.parse.urlencode(dict(address=a, benchmark='Public_AR_Current', format='json'))
+        r = json.loads(get('https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?' + q)[0])['result']['addressMatches']
+        if r: return r[0]['coordinates']['y'], r[0]['coordinates']['x']
+    except Exception as e: print('census', a, repr(e))
+    try:
+        time.sleep(1.1); r = json.loads(get('https://nominatim.openstreetmap.org/search?' + urllib.parse.urlencode(dict(q=a, format='jsonv2', limit=1)))[0])
+        if r and r[0].get('addresstype') not in TOWN: return r[0]['lat'], r[0]['lon']
+    except Exception as e: print('osm', a, repr(e))
+
+
+def one(name, url):
+    """One place from its own website. The name is the person's; the page supplies the address."""
+    near = lambda s: inside(dict(lat=float(s[0]), lng=float(s[1])))
+    def good(s):
+        try: return near(s)
+        except (TypeError, ValueError): return False
+    res, spots, adds, note = dict(name=name, source=url), [], [], ''
+    if re.search(r'google\.[a-z.]+/maps|maps\.app\.goo\.gl|goo\.gl/maps', url):
+        s = map_spot(url)
+        if not s:
+            r = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=40); s = map_spot(r.geturl()) or map_spot(r.read(MAX_BYTES).decode('utf-8', 'replace'))
+        if s and good(s): return dict(res, lat=float(s[0]), lng=float(s[1]), how='map')
+    try:
+        raw, kind = get(url); c = re.search(r'charset=([\w-]+)', kind); h = raw.decode(c[1] if c else 'utf-8', 'replace'); spots, adds, note = page_facts(h)
+        if not adds:
+            seen = {url.split('#')[0].rstrip('/')}; root = urllib.parse.urlsplit(url).netloc.replace('www.', ''); links = []
+            for a, t in re.findall(r'(?is)<a\b[^>]*href=["\']([^"\'#]+)[^>]*>(.*?)</a>', h):
+                u = urllib.parse.urljoin(url, html.unescape(a)).split('#')[0]; w = (urllib.parse.urlsplit(u).path + ' ' + text(t)).lower()
+                k = next((i for i, x in enumerate(('contact', 'direction', 'location', 'find-us', 'find us', 'getting here', 'visit', 'about', 'hours')) if x in w), None)
+                if k is not None and urllib.parse.urlsplit(u).netloc.replace('www.', '') == root and u.rstrip('/') not in seen: seen.add(u.rstrip('/')); links.append((k, u))
+            for _, u in sorted(links)[:4]:
+                try: s2, a2, _n = page_facts(get(u)[0].decode('utf-8', 'replace'))
+                except Exception as e: print(u, repr(e)); continue
+                spots += s2; adds += a2
+                if adds: break
+    except Exception as e:
+        print(url, repr(e)); res['why'] = 'blocked' if getattr(e, 'code', None) in (401, 403, 429) else 'missing' if getattr(e, 'code', None) == 404 else 'unopened'
+    if note: res['note'] = note[:200]
+    spots = [s for s in spots if good(s)]; ranked = list(dict.fromkeys(adds))[:4]
+    if ranked: res['address'] = ranked[0][:140]
+    if spots: return dict(res, lat=float(spots[0][0]), lng=float(spots[0][1]), how='page')
+    for a in ranked:
+        s = geocode(a)
+        if s and good(s): return dict(res, address=a[:140], lat=float(s[0]), lng=float(s[1]), how='address')
+    if not ranked:
+        got = [p for p in lookup([name], url) if p and inside(p)]
+        if got: return dict(res, lat=got[0]['lat'], lng=got[0]['lng'], how='name')
+    return res
+
+
 def main():
     os.makedirs('results', exist_ok=True)
     for f in sorted(os.listdir('requests')):
         if not re.fullmatch(r'[\w-]{4,40}\.json', f): continue
         NOTFOUND.clear(); path = 'requests/' + f; res = dict(places=[], missed=[], outside=0)
         try:
-            for url in json.load(open(path)).get('urls', [])[:8]:
+            ask = json.load(open(path))
+            if isinstance(ask.get('one'), dict): res['one'] = one(str(ask['one'].get('name', ''))[:80], str(ask['one'].get('url', ''))[:1500])
+            for url in ask.get('urls', [])[:8]:
                 try:
                     got = [p for p in read(url) if p]; ok = [p for p in got if inside(p)]
                     res['outside'] += len(got) - len(ok); res['places'] += ok
@@ -180,7 +291,9 @@ def main():
         have = ' '.join(p['name'].lower() for p in keep); res['places'] = keep[:600]
         res['notfound'] = [n for n in dict.fromkeys(NOTFOUND) if n.lower() not in have][:25]
         for old in os.listdir('results'):
-            if old.endswith('.json') and old != f: os.remove('results/' + old)
+            try: age = time.time() - int(old[1:-5], 36) / 1000
+            except ValueError: age = 1e9
+            if old.endswith('.json') and old != f and age > 3600: os.remove('results/' + old)
         json.dump(res, open('results/' + f, 'w'), ensure_ascii=False); os.remove(path); print(f, len(keep), 'places')
 
 
