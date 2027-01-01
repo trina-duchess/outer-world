@@ -15,7 +15,13 @@ def get(url):
     return r.read(MAX_BYTES), r.headers.get('Content-Type', '')
 
 
+def first(x):
+    while isinstance(x, list): x = x[0] if x else ''
+    return x
+
+
 def text(s):
+    s = str(first(s) or '')
     s = re.sub(r'(?is)<(script|style|sup|noscript)\b.*?</\1>', ' ', s or '')
     s = html.unescape(re.sub(r'(?s)<[^>]+>', ' ', s))
     return re.sub(r'\s+', ' ', re.sub(r'\[\s*(\d+|[a-z]|edit)\s*\]', ' ', s)).strip()
@@ -247,12 +253,14 @@ def page_facts(h):
     def walk(x):
         if isinstance(x, list): [walk(y) for y in x]
         elif isinstance(x, dict):
-            a, g = x.get('address'), x.get('geo')
+            a, g = first(x.get('address')), first(x.get('geo'))
             if isinstance(a, dict) and a.get('streetAddress'):
                 whole = addresses(text(a['streetAddress']))
-                adds.append(whole[0] if whole else text(f"{a['streetAddress']}, {a.get('addressLocality') or ''}, {ABBR.get(str(a.get('addressRegion') or 'OR').upper(), a.get('addressRegion'))} {a.get('postalCode') or ''}"))
+                v = {k: text(a.get(k)) for k in ('streetAddress', 'addressLocality', 'addressRegion', 'postalCode')}
+                reg = ABBR.get((v['addressRegion'] or 'OR').upper(), v['addressRegion'])
+                adds.append(whole[0] if whole else ', '.join(t for t in (v['streetAddress'].rstrip(' .,'), v['addressLocality'], f"{reg} {v['postalCode']}".strip()) if t))
             elif isinstance(a, str): adds.extend(addresses(text(a)))
-            if isinstance(g, dict) and g.get('latitude'): spots.append((g['latitude'], g.get('longitude')))
+            if isinstance(g, dict) and g.get('latitude'): spots.append((str(first(g['latitude'])), str(first(g.get('longitude')))))
             [walk(y) for y in x.values()]
     for s in re.findall(r'(?is)<script[^>]+application/ld\+json[^>]*>(.*?)</script>', h):
         try: walk(json.loads(s))
@@ -269,7 +277,9 @@ def page_facts(h):
         if s: spots.append(s)
         q = re.search(r'[?&](?:q|query|daddr|destination|address)=([^&]+)', html.unescape(u))
         if q: adds.extend(addresses(urllib.parse.unquote_plus(q[1])))
-    adds.extend(addresses(text(h)))
+    t = text(h); adds.extend(addresses(t))
+    for m in re.finditer(rf"(?i:address):?\s*(\d{{1,6}}\s+(?:[\w.'’#-]+\s+){{0,5}}?(?i:{STREET})\b\.?),?\s+([A-Z][a-z]+(?:\s(?:City|Grove|Village|Oswego|Beach|Falls|River|Bay|Point|Angel))?)", t):
+        if not any(x.startswith(m[1][:12]) for x in adds): adds.append(f"{m[1].rstrip('.')}, {m[2]}, OR")
     return spots, adds, text(meta.get('og:description') or meta.get('description') or '')
 
 
