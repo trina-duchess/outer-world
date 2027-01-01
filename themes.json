@@ -1246,6 +1246,26 @@
     "lat": 44.9916,
     "lng": -122.7886,
     "fixed": true
+   },
+   {
+    "id": "mary-s-peak",
+    "name": "Mary's Peak",
+    "town": "",
+    "address": "Mary's Peak, Oregon",
+    "note": "",
+    "source": "",
+    "lat": 44.4798,
+    "lng": -123.5393
+   },
+   {
+    "id": "little-crater-lake",
+    "name": "Little Crater Lake",
+    "town": "",
+    "address": "Little Crater Lake, Oregon",
+    "note": "",
+    "source": "",
+    "lat": 45.1483,
+    "lng": -121.7508
    }
   ]
  }
