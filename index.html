@@ -117,6 +117,7 @@ body.main aside{display:none}body.main main{display:block;height:auto;min-height
 .sw{display:flex;flex-wrap:wrap;gap:4px}.sw button{width:44px;height:44px;margin:0 -2px;border-radius:50%;border:4px solid var(--pine);background:var(--c)}.sw button[aria-pressed=true]{outline:3px solid #fff}
 summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;text-decoration:underline}
 #say{margin:12px 18px 0;padding:12px 16px;border-radius:14px;background:var(--land2);font-weight:700}#say.bad{background:#ffd9c9;color:#4a1505}
+#bulk>.f{padding-left:0;padding-right:0}#asay p{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:var(--land2);font-weight:700}#asay p.bad{background:#ffd9c9;color:#4a1505}
 #found{list-style:none;margin:8px 0 0;padding:0}#found li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:4px 12px;padding:12px 18px;border-top:1px solid #ffffff21}
 #found b{display:block;line-height:1.25}#found small{display:block;font-size:14px;color:var(--mist);line-height:1.4}#found button{border:0;background:none;color:var(--mist);text-decoration:underline;font-weight:700;font-size:14px;min-height:44px;padding:0}
 .save{padding:14px 18px;background:var(--deep);display:flex;gap:8px;flex-wrap:wrap}
@@ -126,14 +127,15 @@ summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:
 <div id="editscroll">
 <div class="f"><label for="tname">Theme name</label><input type="text" id="tname" maxlength="40" placeholder="Waterfalls"></div>
 <div class="f"><span class="lab">Pin color</span><div class="sw" id="sw"></div></div>
+<div class="f" id="addf"><span class="lab">Add a place</span><div class="row" style="flex-direction:column"><input type="text" id="aname" aria-label="Place name" placeholder="Place name"><input type="text" id="aurl" aria-label="Website" placeholder="Website, such as oregongarden.org" inputmode="url" autocapitalize="off" autocomplete="off"><input type="text" id="aaddr" aria-label="Address or town" placeholder="Or an address, if you’d rather"><button class="btn" id="addone" type="button">Add it</button></div><div id="asay" role="status"></div></div>
+<div class="f"><details id="bulk"><summary>Load a whole list</summary>
 <div class="f"><label for="turls">Web pages to use</label><textarea id="turls" rows="4" placeholder="Paste one link per line" inputmode="url"></textarea><p id="urlhelp">Claude looks these up with web search, so long lists come back partial. To get every place, paste the list below or load a map file.</p></div>
 <div class="f" id="hintf"><label for="thint">What to look for (optional)</label><input type="text" id="thint" maxlength="200" placeholder="Short walks, good in winter"></div>
 <div class="f"><details id="pdet"><summary>Paste text from a page</summary><textarea id="tpaste" rows="5" aria-label="Text from a page" placeholder="Copy the list of places from the page and paste it here"></textarea></details></div>
 <div class="f"><label for="tfile">Or load a map file</label><input type="file" id="tfile" accept=".kml,.kmz,.xml"><p>For a Google My Map, open it, choose ⋮ beside its title, then Download KML. Every pin comes in, exactly where it was.</p></div>
-<div class="f row"><button class="btn" id="build" type="button">Find the places</button><button class="btn quiet" id="stop" type="button" hidden>Stop</button></div>
+<div class="f row"><button class="btn" id="build" type="button">Find the places</button><button class="btn quiet" id="stop" type="button" hidden>Stop</button></div></details></div>
 <p id="say" role="status" hidden></p>
 <ul id="found"></ul>
-<div class="f" id="addf"><details><summary>Add a place yourself</summary><div class="row" style="flex-direction:column"><input type="text" id="aname" aria-label="Place name" placeholder="Place name"><input type="text" id="aaddr" aria-label="Address or town" placeholder="Address or town, with ZIP if you have it"><button class="btn quiet" id="addone" type="button">Add it</button></div></details></div>
 <div class="f" id="delf" style="padding-bottom:24px"><button class="btn quiet" id="del" type="button">Delete this theme</button></div>
 </div>
 <div class="save"><button class="btn" id="save" type="button">Save theme</button><span id="count" style="align-self:center;font-weight:700"></span></div>
@@ -282,7 +284,7 @@ const say=(t,bad)=>{$('say').hidden=!t;$('say').textContent=t||'';$('say').class
 // Theme titles are saved in title case: Whale Watching, Wineries of the Valley.
 const proper=s=>s.trim().replace(/\s+/g,' ').split(' ').map((w,i,a)=>i&&i<a.length-1&&/^(a|an|and|at|by|for|in|of|on|or|the|to|with)$/i.test(w)?w.toLowerCase():w.replace(/(^|[-/(])(\p{Ll})/gu,(m,p,c)=>p+c.toUpperCase())).join(' ');
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'x';
-function openEd(e){ed=e;document.body.classList.remove('main');map.closePopup();scrollTo(0,0);map.invalidateSize();$('browse').hidden=true;$('edit').hidden=false;route.clearLayers();$('edt').textContent=e.id?'Edit Theme':'Add a Theme';$('tname').value=e.name;$('turls').value=e.urls;$('thint').value=e.hint||'';$('tpaste').value=e.paste||'';$('delf').hidden=!e.id;$('del').textContent='Delete this theme';say('');edDraw();$('editscroll').scrollTop=0}
+function openEd(e){ed=e;document.body.classList.remove('main');map.closePopup();scrollTo(0,0);map.invalidateSize();$('browse').hidden=true;$('edit').hidden=false;route.clearLayers();$('edt').textContent=e.id?'Edit Theme':'Add a Theme';$('tname').value=e.name;$('turls').value=e.urls;$('thint').value=e.hint||'';$('tpaste').value=e.paste||'';$('delf').hidden=!e.id;$('del').textContent='Delete this theme';say('');$('asay').innerHTML='';$('bulk').open=!e.id;edDraw();$('editscroll').scrollTop=0}
 function shut(){ctl?.abort();ed=null;place(null);$('edit').hidden=true;$('browse').hidden=false}
 function closeEd(){shut();draw();map.invalidateSize();$('fit').click()}
 const editTheme=t=>openEd({id:t.id,name:t.name,color:t.color|0,urls:(t.sources||[]).join('\n'),hint:t.hint||'',tip:t.tip||'',link:t.link,art:t.art,order:t.order,spots:(t.spots||[]).map(s=>({...s,keep:true}))});
@@ -312,10 +314,24 @@ async function unzip(buf){const v=new DataView(buf),u=new Uint8Array(buf);let e=
 async function loadFile(f){const mine=ed;try{const b=await f.arrayBuffer(),z=new Uint8Array(b);const t=z[0]===80&&z[1]===75?await unzip(b):new TextDecoder().decode(b);if(ed!==mine)return;const p=kml(t);if(!p.length){say(/NetworkLink/.test(t)?'That file only links to the map. Download it again with “Keep data up to date” unticked.':'No pins found in that file. It needs to be a KML or KMZ map file.',true);return}
  if(!$('tname').value.trim())$('tname').value=proper(f.name.replace(/\.\w+$/,''));told(bring(p),'that file');edDraw();fitEd();$('say').scrollIntoView({block:'center'})}catch(e){say('Couldn’t open that file. It needs to be a KML or KMZ map file.',true)}}
 // On GitHub, one typed address is looked up on OpenStreetMap for a proper pin.
-async function addOne(){const n=$('aname').value.trim(),a=$('aaddr').value.trim(),mine=ed;if(!n){$('aname').focus();return}say('Looking up that address.');let p=null;
- for(const q of [a,n+(a?', '+a:', Oregon')].filter(Boolean)){if(p)break;try{const j=await(await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&bounded=1&viewbox=-124.9,47.7,-116.8,40.5&q='+encodeURIComponent(q))).json();if(j[0])p={lat:+j[0].lat,lng:+j[0].lon}}catch(e){}}
- if(ed!==mine)return;if(!merge([{name:n,address:a,...(p||{})}])){say('That place is already on the list.',true);return}
- const s=ed.spots.at(-1);if(p){delete s.check;if(!a)s.town=near2(p.lat,p.lng)}$('aname').value=$('aaddr').value='';say(p?'Added. Check the pin, then save.':'Added, but I couldn’t find that address. Use Place pin on map.');edDraw();fitEd()}
+async function osm(q){try{const j=await(await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&bounded=1&viewbox=-124.9,47.7,-116.8,40.5&q='+encodeURIComponent(q))).json();return j[0]&&{lat:+j[0].lat,lng:+j[0].lon}}catch(e){}}
+const tidyUrl=u=>{u=u.trim();if(!u)return'';if(!/^https?:\/\//i.test(u))u='https://'+u.replace(/^\/+/,'');try{const x=new URL(u);if(!x.hostname.includes('.')||/\s/.test(u))return null;[...x.searchParams.keys()].forEach(k=>/^(utm_|_g|g(ad_|clid|clsrc|braid)|wbraid|fbclid|msclkid|mc_)/i.test(k)&&x.searchParams.delete(k));return x.href}catch(e){return null}};
+let looking=0;
+async function addOne(){const n=$('aname').value.trim(),a=$('aaddr').value.trim(),u=tidyUrl($('aurl').value),mine=ed;
+ if(!n){$('aname').focus();return}const line=document.createElement('p'),tell=(t,bad)=>{line.textContent=t;line.className=bad?'bad':''};$('asay').prepend(line);while($('asay').children.length>4)$('asay').lastChild.remove();
+ if(u===null){tell('That website doesn’t look right. Copy it from your browser’s address bar.',true);$('aurl').focus();return}
+ const back=()=>{if(!$('aname').value&&!$('aurl').value&&!$('aaddr').value){$('aname').value=n;$('aurl').value=u;$('aaddr').value=a}};
+ const add=(x,rough)=>{if(!merge([{name:n,source:u,...x}])){tell(`${n} is already on the list.`,true);return false}const s=ed.spots.at(-1);if(isFinite(x.lat)){if(rough)s.check=true;else delete s.check;if(!s.town)s.town=near2(x.lat,x.lng)}edDraw();fitEd();return true};
+ $('aname').value=$('aurl').value=$('aaddr').value='';$('aname').focus({preventScroll:true});looking++;
+ try{
+  if(!u||a){tell(`Looking up ${n}.`);const p=(a&&await osm(a))||await osm(n+(a?', '+a:', Oregon'));if(ed!==mine)return;if(add({address:a,...(p||{})}))tell(p?`Added ${n}. Check the pin, then save.`:`Added ${n}, but I couldn’t find that address. Use Place pin on map.`,!p);return}
+  tell(`Reading ${host(u)} for ${n}. This takes about 20 seconds. You can add another place while you wait.`);
+  const id='r'+Date.now().toString(36),t0=Date.now();for(let i=0;;i++)try{await put(`requests/${id}.json`,{one:{name:n,url:u}},'Look up a place');break}catch(e){if(i>4||e.status!==409)throw e;await new Promise(r=>setTimeout(r,600*(i+1)))}
+  let x=null;while(!x){if(Date.now()-t0>24e4)throw Object.assign(Error('slow'),{slow:1});await new Promise(r=>setTimeout(r,3000));if(ed!==mine)return;try{x=JSON.parse(unb64((await gh(`results/${id}.json`)).content)).one||{}}catch(e){if(e.status!==404)throw e}}
+  if(ed!==mine)return;const has=isFinite(x.lat),f=!has&&x.address&&find(x.address),site={blocked:'That site doesn’t let the tool read it',missing:'That page wasn’t found',unopened:'I couldn’t open that page'}[x.why]||'I couldn’t find an address on that site';
+  if(!has&&!f){back();tell(`${n} isn’t added yet. ${site}. Type its address and click Add it.`,true);return}
+  if(add({address:x.address||'',note:x.note||'',...(has?{lat:x.lat,lng:x.lng}:{})},!has||x.how==='name'))tell(x.how==='name'?`Added ${n}. ${site}, so I found it by name. Check the pin, then save.`:has?`Added ${n}${x.address?', '+x.address:''}. Save when you’re done.`:`Added ${n} at ${x.address}, but the pin is only close. Use Move pin to fix it.`)
+ }catch(e){if(ed===mine){back();tell(`${n} isn’t added yet. `+(e.slow?'GitHub is taking too long. Try again in a few minutes.':why(e)||'Something went wrong. Try again.'),true)}}finally{looking--}}
 $('tfile').onchange=e=>{const f=e.target.files[0];if(f&&ed)loadFile(f);e.target.value=''};
 // rows such as: Abiqua Falls  1,263 ft  44.92639°N 122.56722°W
 function rows(t){const out=[];for(const l of t.split(/\n/)){let lat,lng,at,m=l.match(/(\d{2})°\s*(\d{1,2})[′'’]\s*(?:([\d.]+)[″"”]\s*)?N[\s,\/]+(\d{3})°\s*(\d{1,2})[′'’]\s*(?:([\d.]+)[″"”]\s*)?W/);
@@ -334,7 +350,7 @@ async function ghLinks(urls){const mine=ed,id='r'+Date.now().toString(36),t0=Dat
 async function build(){
  const f=form(),urls=[...new Set((f.urls.match(/https?:\/\/[^\s,<>"]+/gi)||[]))].slice(0,8),paste=f.paste.trim().slice(0,150000);
  if(!f.name.trim()){say('Give the theme a name first.',true);$('tname').focus();return}
- if(!urls.length&&!paste){say('Paste at least one link that starts with https://, or some text from a page.',true);$('turls').focus();return}
+ if(!urls.length&&!paste){$('bulk').open=true;say('Paste at least one link that starts with https://, or some text from a page.',true);$('turls').focus();return}
  const list=rows(paste);if(list.length>2){told(bring(list),'the text you pasted');$('tpaste').value='';edDraw();fitEd();$('say').scrollIntoView({block:'center'});return}
  if(GHO){if(!urls.length){say('That text has no coordinates in it. Paste a table that includes them, or use a link instead.',true);return}return ghLinks(urls)}
  if(!paste&&urls.length&&urls.every(u=>/google\.[a-z.]+\/maps\/d\/|maps\.app\.goo\.gl/.test(u))){say('Google maps can’t be read from a link. Download the map as a KML file and load it below, and every pin will come in.',true);$('tfile').focus();return}
@@ -359,7 +375,7 @@ lat and lng are decimal degrees of the parking area or entrance.`;
  catch(e){if(ed===mine)say({rate_limited:'You’ve hit a usage limit for now. Try again a little later.',not_granted:'Claude needs your OK to run from this page. Choose Find the places again and allow it.'}[e?.code]||(ctl.signal.aborted?'Stopped. Nothing was changed.':'That didn’t work. Try again, or use fewer links at a time.'),!ctl.signal.aborted)}
  finally{clearInterval(tick);$('build').disabled=false;$('stop').hidden=true}}
 function fitEd(){const p=ed.spots.filter(s=>s.keep&&isFinite(s.lat)).map(s=>[s.lat,s.lng]);if(p.length)map.fitBounds(p,{padding:[50,50],maxZoom:10,animate:false})}
-async function saveTheme(){const f=form();if(!f.name.trim()){say('Give the theme a name first.',true);$('tname').focus();return}
+async function saveTheme(){if(looking){say('Still looking up a place. Save once it’s added.',true);$('say').scrollIntoView({block:'center'});return}const f=form();if(!f.name.trim()){say('Give the theme a name first.',true);$('tname').focus();return}
  const keep=ed.spots.filter(s=>s.keep&&isFinite(s.lat)),lost=ed.spots.filter(s=>s.keep&&!isFinite(s.lat)).length;if(!keep.length){say('Keep at least one place with a pin before you save.',true);return}
  if(lost){say(`${lost} kept ${lost>1?'places have':'place has'} no pin. Place ${lost>1?'them':'it'} on the map or untick ${lost>1?'them':'it'}.`,true);return}
  const id=ed.id||slug(f.name)+'-'+Date.now().toString(36),doc={id,name:proper(f.name),color:ed.color,order:ed.order??Date.now(),tip:ed.tip||'',hint:f.hint.trim(),...(ed.link?{link:ed.link}:{}),...(ed.art?{art:ed.art}:{}),sources:f.urls.match(/https?:\/\/[^\s,<>"]+/gi)||[],spots:keep.map(({keep,...s})=>JSON.parse(JSON.stringify(s)))};
@@ -407,6 +423,7 @@ async function boot(d){
  setFrom(st.from);if(!origin)setFrom('McMinnville, OR');
  const fallback=async()=>{if(loaded)return;try{show(await file('themes.json'))}catch(e){show([])}};
  if(GHO){ghBoot(fallback);return}
+ $('aurl').hidden=true;$('aaddr').placeholder='Address or town, with ZIP if you have it';
  if(!window.claude?.use){fallback();return}
  const slow=setTimeout(fallback,12000);
  window.claude.use('sample').then(async s=>{ask=s;try{canSearch=!!(await s?.limits())?.webSearch}catch(e){}}).catch(()=>{});
